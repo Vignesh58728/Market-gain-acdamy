@@ -1,0 +1,164 @@
+import { useState } from 'react'
+import logo from '../assets/logo.jpg'
+
+const COURSE_ITEMS = [
+  'Beginner Stock Market',
+  'Price Action & Technical Analysis',
+  'Options & Derivatives Mastery',
+  'Live Mentorship Program',
+]
+
+const NAV_LINKS = [
+  { label: 'Home', href: '#home', active: true },
+  { label: 'About Us', href: '#about' },
+  { label: 'Courses', href: '#courses', hasDropdown: true },
+  { label: 'Free Trading Resources', href: '#resources' },
+  { label: 'Trading floor', href: '#trading-floor' },
+  { label: 'Gallery', href: '#gallery' },
+  { label: 'Testimonials', href: '#testimonials' },
+]
+
+export function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [coursesOpen, setCoursesOpen] = useState(false)
+
+  return (
+    <header className="sticky top-0 z-30 border-b border-gray-100 bg-white shadow-xs">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+        {/* Brand Logo */}
+        <a href="#home" className="flex shrink-0 items-center">
+          <img
+            src={logo}
+            alt="Market Gain Academy"
+            className="h-12 w-auto object-contain sm:h-14"
+          />
+        </a>
+
+        {/* Desktop Navigation */}
+        <nav className="hidden items-center gap-6 lg:flex">
+          {NAV_LINKS.map((item) =>
+            item.hasDropdown ? (
+              <div
+                key={item.label}
+                className="relative"
+                onMouseEnter={() => setCoursesOpen(true)}
+                onMouseLeave={() => setCoursesOpen(false)}
+              >
+                <button
+                  type="button"
+                  onClick={() => setCoursesOpen((prev) => !prev)}
+                  className="flex items-center gap-1 text-[13.5px] font-medium text-gray-800 transition-colors hover:text-[#b68d3a]"
+                >
+                  <span>{item.label}</span>
+                  <svg
+                    className={`h-3.5 w-3.5 transition-transform ${
+                      coursesOpen ? 'rotate-180' : ''
+                    }`}
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </button>
+
+                {coursesOpen && (
+                  <div className="absolute left-0 top-full w-60 pt-2">
+                    <div className="rounded-md border border-gray-100 bg-white py-2 shadow-lg">
+                      {COURSE_ITEMS.map((course) => (
+                        <a
+                          key={course}
+                          href="#courses"
+                          className="block px-4 py-2 text-xs font-medium text-gray-700 transition-colors hover:bg-amber-50 hover:text-[#b68d3a]"
+                        >
+                          {course}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <a
+                key={item.label}
+                href={item.href}
+                className={`text-[13.5px] font-medium transition-colors hover:text-[#b68d3a] ${
+                  item.active ? 'text-[#b68d3a]' : 'text-gray-800'
+                }`}
+              >
+                {item.label}
+              </a>
+            ),
+          )}
+
+          <a
+            href="#contact"
+            className="ml-2 rounded-xs border border-[#b68d3a] px-6 py-2.5 text-[13px] font-semibold text-[#b68d3a] transition-colors hover:bg-[#b68d3a] hover:text-white"
+          >
+            Contact Us
+          </a>
+        </nav>
+
+        {/* Mobile Menu Button */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-label="Toggle navigation menu"
+          className="rounded-md p-2 text-gray-700 hover:bg-gray-100 lg:hidden"
+        >
+          <svg
+            className="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            {mobileOpen ? (
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M6 18 18 6M6 6l12 12"
+              />
+            ) : (
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            )}
+          </svg>
+        </button>
+      </div>
+
+      {/* Mobile Navigation Drawer */}
+      {mobileOpen && (
+        <div className="border-t border-gray-100 bg-white px-4 py-4 lg:hidden">
+          <div className="flex flex-col space-y-3">
+            {NAV_LINKS.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className={`text-sm font-medium ${
+                  item.active ? 'text-[#b68d3a]' : 'text-gray-800'
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+            <a
+              href="#contact"
+              onClick={() => setMobileOpen(false)}
+              className="mt-2 inline-block w-fit rounded-xs border border-[#b68d3a] px-5 py-2 text-sm font-semibold text-[#b68d3a]"
+            >
+              Contact Us
+            </a>
+          </div>
+        </div>
+      )}
+    </header>
+  )
+}
