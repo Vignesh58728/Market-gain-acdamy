@@ -52,8 +52,8 @@ export function FreeResourcesSection() {
   }
 
   return (
-    <section id="resources" className="relative bg-white py-16 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="resources" className="relative bg-white py-16 sm:py-24">
+      <div className="mx-auto w-full max-w-[1520px] px-4 sm:px-8 lg:px-12">
         {/* Section Heading */}
         <div className="text-center">
           <h2 className="text-3xl font-normal tracking-tight text-gray-800 sm:text-4xl">
@@ -65,7 +65,7 @@ export function FreeResourcesSection() {
         </div>
 
         {/* 3-Column Video Grid */}
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
           {VIDEO_RESOURCES.map((video) =>
             playingId === video.id && video.youtubeId ? (
               <div
@@ -98,9 +98,12 @@ export function FreeResourcesSection() {
               <div className={`absolute inset-0 bg-gradient-to-br ${video.accent}`} />
               {video.youtubeId && (
                 <img
-                  src={`https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`}
+                  src={`https://img.youtube.com/vi/${video.youtubeId}/maxresdefault.jpg`}
+                  onError={(e) => {
+                    e.currentTarget.src = `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`
+                  }}
                   alt={video.title}
-                  className="absolute inset-0 h-full w-full object-cover opacity-85 transition duration-300 group-hover:scale-105"
+                  className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105"
                 />
               )}
 
@@ -122,23 +125,17 @@ export function FreeResourcesSection() {
                 <rect x="115" y="100" width="10" height="55" fill="#22c55e" fillOpacity="0.45" />
               </svg>
 
-              {/* Center Thumbnail Topic + Red Play Button */}
-              <div className="relative z-10 flex h-full flex-col items-center justify-center px-4">
-                <span className="mb-2 rounded bg-black/55 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-emerald-300">
-                  {video.badge}
-                </span>
-                <div className="flex h-11 w-16 items-center justify-center rounded-xl bg-red-600 shadow-lg transition group-hover:scale-105 group-hover:bg-red-500">
-                  <svg className="h-5 w-5 fill-white" viewBox="0 0 24 24">
+              {/* Center Red Play Button */}
+              <div className="relative z-10 flex h-full items-center justify-center">
+                <div className="flex h-12 w-16 items-center justify-center rounded-xl bg-red-600 shadow-lg transition group-hover:scale-105 group-hover:bg-red-500">
+                  <svg className="h-6 w-6 fill-white" viewBox="0 0 24 24">
                     <path d="M8 5v14l11-7-11-7Z" />
                   </svg>
                 </div>
               </div>
 
               {/* Bottom YouTube-style Bar */}
-              <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between bg-gradient-to-t from-black/85 to-transparent px-3 pb-2.5 pt-4 text-[10px] text-white">
-                <span className="rounded bg-emerald-500/90 px-1.5 py-0.5 font-bold text-slate-950">
-                  {video.views}
-                </span>
+              <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-end bg-gradient-to-t from-black/75 to-transparent px-3 pb-2.5 pt-4 text-[10px] text-white">
                 {video.youtubeUrl ? (
                   <a
                     href={video.youtubeUrl}

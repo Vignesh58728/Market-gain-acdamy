@@ -2,12 +2,7 @@ export function AboutSection() {
   return (
     <section id="about" className="bg-white py-16 sm:py-24">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
-        {/* Circular Shape */}
-        <div className="flex justify-center">
-          <div className="h-72 w-72 rounded-full bg-slate-100 shadow-2xl ring-4 ring-[#16a34a]/25 sm:h-96 sm:w-96" />
-        </div>
-
-        {/* Right Copy */}
+        {/* Left Copy */}
         <div className="max-w-xl">
           <p className="text-sm font-normal tracking-[0.22em] text-gray-500">
             Market Gain Academy
@@ -28,6 +23,11 @@ export function AboutSection() {
               <span aria-hidden="true">→</span>
             </a>
           </div>
+        </div>
+
+        {/* Circular Shape (Right Side) */}
+        <div className="flex justify-center">
+          <div className="h-72 w-72 rounded-full bg-slate-100 shadow-2xl ring-4 ring-[#16a34a]/25 sm:h-96 sm:w-96" />
         </div>
       </div>
     </section>
