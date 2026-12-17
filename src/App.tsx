@@ -9,7 +9,9 @@ import { CourseDetailsBoxesSection } from './components/CourseDetailsBoxesSectio
 import { GetStartedBanner } from './components/GetStartedBanner'
 import { TestimonialsSection } from './components/TestimonialsSection'
 import { EmiBannerSection } from './components/EmiBannerSection'
+import { TrainingDetailsBanner } from './components/TrainingDetailsBanner'
 import { SendMessageWidget } from './components/SendMessageWidget'
+import { AdPopupModal } from './components/AdPopupModal'
 
 function App() {
   return (
@@ -26,8 +28,10 @@ function App() {
         <GetStartedBanner />
         <TestimonialsSection />
         <EmiBannerSection />
+        <TrainingDetailsBanner />
       </main>
       <SendMessageWidget />
+      <AdPopupModal />
     </div>
   )
 }
