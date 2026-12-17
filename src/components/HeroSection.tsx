@@ -55,14 +55,14 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[calc(100vh-110px)] items-center justify-center overflow-hidden bg-[#1e2024] text-white"
+      className="relative flex min-h-[calc(100vh-110px)] items-center justify-center overflow-hidden bg-[#0a1324] text-white"
     >
       {/* Subtle Background Grid + Financial Chart Overlay */}
       <div className="pointer-events-none absolute inset-0">
-        {/* Warm bottom-right ambient glow (coins/bokeh feel) */}
-        <div className="absolute -bottom-24 right-0 h-[420px] w-[620px] rounded-full bg-amber-600/20 blur-3xl" />
-        <div className="absolute bottom-10 right-36 h-48 w-48 rounded-full bg-yellow-500/15 blur-2xl" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-[#1f2126]/70 to-black/75" />
+        {/* Emerald & Navy ambient glow */}
+        <div className="absolute -bottom-24 right-0 h-[420px] w-[620px] rounded-full bg-emerald-500/20 blur-3xl" />
+        <div className="absolute bottom-10 right-36 h-48 w-48 rounded-full bg-blue-500/20 blur-2xl" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#060c18]/60 via-[#0a152a]/70 to-[#050a14]/85" />
 
         {/* Faint grid lines */}
         <div
@@ -100,7 +100,7 @@ export function HeroSection() {
           {/* Secondary solid trendline */}
           <polyline
             points="120,640 390,480 610,560 880,290 1120,260 1440,80"
-            stroke="rgba(224,163,38,0.28)"
+            stroke="rgba(34,197,94,0.35)"
             strokeWidth="2"
           />
 
@@ -108,7 +108,7 @@ export function HeroSection() {
           <circle cx="520" cy="240" r="6" fill="rgba(255,255,255,0.45)" />
           <circle cx="790" cy="390" r="6" fill="rgba(255,255,255,0.45)" />
           <circle cx="1100" cy="150" r="9" fill="rgba(255,255,255,0.5)" />
-          <circle cx="880" cy="290" r="5" fill="rgba(224,163,38,0.55)" />
+          <circle cx="880" cy="290" r="5" fill="rgba(34,197,94,0.65)" />
         </svg>
       </div>
 
@@ -138,7 +138,7 @@ export function HeroSection() {
 
         <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-[46px]">
           {slide.prefix}
-          <span className="text-[#e0a326]">{slide.highlight}</span>
+          <span className="text-[#22c55e]">{slide.highlight}</span>
           {slide.suffix}
         </h1>
 
@@ -149,7 +149,7 @@ export function HeroSection() {
         <div className="mt-9">
           <a
             href="#courses"
-            className="inline-block rounded-xs bg-[#b28a3d] px-8 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-[#9c7732]"
+            className="inline-block rounded-xs bg-[#16a34a] px-8 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-[#15803d]"
           >
             {slide.ctaLabel}
           </a>
@@ -164,7 +164,7 @@ export function HeroSection() {
               onClick={() => setActiveIndex(idx)}
               aria-label={`Go to slide ${idx + 1}`}
               className={`h-2 rounded-full transition-all ${
-                idx === activeIndex ? 'w-6 bg-[#e0a326]' : 'w-2 bg-white/30 hover:bg-white/50'
+                idx === activeIndex ? 'w-6 bg-[#22c55e]' : 'w-2 bg-white/30 hover:bg-white/50'
               }`}
             />
           ))}

@@ -47,7 +47,7 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={() => setCoursesOpen((prev) => !prev)}
-                  className="flex items-center gap-1 text-[13.5px] font-medium text-gray-800 transition-colors hover:text-[#b68d3a]"
+                  className="flex items-center gap-1 text-[13.5px] font-medium text-gray-800 transition-colors hover:text-[#16a34a]"
                 >
                   <span>{item.label}</span>
                   <svg
@@ -72,7 +72,7 @@ export function Navbar() {
                         <a
                           key={course}
                           href="#courses"
-                          className="block px-4 py-2 text-xs font-medium text-gray-700 transition-colors hover:bg-amber-50 hover:text-[#b68d3a]"
+                          className="block px-4 py-2 text-xs font-medium text-gray-700 transition-colors hover:bg-emerald-50 hover:text-[#16a34a]"
                         >
                           {course}
                         </a>
@@ -85,8 +85,8 @@ export function Navbar() {
               <a
                 key={item.label}
                 href={item.href}
-                className={`text-[13.5px] font-medium transition-colors hover:text-[#b68d3a] ${
-                  item.active ? 'text-[#b68d3a]' : 'text-gray-800'
+                className={`text-[13.5px] font-medium transition-colors hover:text-[#16a34a] ${
+                  item.active ? 'text-[#16a34a]' : 'text-gray-800'
                 }`}
               >
                 {item.label}
@@ -96,7 +96,7 @@ export function Navbar() {
 
           <a
             href="#contact"
-            className="ml-2 rounded-xs border border-[#b68d3a] px-6 py-2.5 text-[13px] font-semibold text-[#b68d3a] transition-colors hover:bg-[#b68d3a] hover:text-white"
+            className="ml-2 rounded-xs border border-[#0f347a] px-6 py-2.5 text-[13px] font-semibold text-[#0f347a] transition-colors hover:bg-[#0f347a] hover:text-white"
           >
             Contact Us
           </a>
@@ -143,7 +143,7 @@ export function Navbar() {
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
                 className={`text-sm font-medium ${
-                  item.active ? 'text-[#b68d3a]' : 'text-gray-800'
+                  item.active ? 'text-[#16a34a]' : 'text-gray-800'
                 }`}
               >
                 {item.label}
@@ -152,7 +152,7 @@ export function Navbar() {
             <a
               href="#contact"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-block w-fit rounded-xs border border-[#b68d3a] px-5 py-2 text-sm font-semibold text-[#b68d3a]"
+              className="mt-2 inline-block w-fit rounded-xs border border-[#0f347a] px-5 py-2 text-sm font-semibold text-[#0f347a]"
             >
               Contact Us
             </a>

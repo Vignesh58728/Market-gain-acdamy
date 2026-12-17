@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" width="400" height="225">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#061126"/>
+      <stop offset="100%" stop-color="#0f347a"/>
+    </linearGradient>
+    <linearGradient id="em" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="225" fill="url(#bg)"/>
+  <g opacity="0.12" stroke="#ffffff" stroke-width="1">
+    <line x1="0" y1="56" x2="400" y2="56"/>
+    <line x1="0" y1="112" x2="400" y2="112"/>
+    <line x1="0" y1="168" x2="400" y2="168"/>
+    <line x1="100" y1="0" x2="100" y2="225"/>
+    <line x1="200" y1="0" x2="200" y2="225"/>
+    <line x1="300" y1="0" x2="300" y2="225"/>
+  </g>
+  
+    <circle cx="200" cy="112" r="74" fill="#0b2454" stroke="#38bdf8" stroke-width="2.5"/>
+    <ellipse cx="200" cy="112" rx="34" ry="74" fill="none" stroke="#38bdf8" stroke-width="1.8" opacity="0.7"/>
+    <line x1="126" y1="112" x2="274" y2="112" stroke="#38bdf8" stroke-width="1.8" opacity="0.7"/>
+    <path d="M138 78 Q200 95 262 78" fill="none" stroke="#4ade80" stroke-width="2"/>
+    <path d="M138 146 Q200 130 262 146" fill="none" stroke="#4ade80" stroke-width="2"/>
+    <circle cx="155" cy="82" r="5" fill="#4ade80"/>
+    <circle cx="245" cy="78" r="5" fill="#4ade80"/>
+    <circle cx="235" cy="145" r="5" fill="#facc15"/>
+  
+</svg>

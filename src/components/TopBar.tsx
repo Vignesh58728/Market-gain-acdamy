@@ -4,7 +4,7 @@ export function TopBar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6 lg:px-8">
         <a
           href="mailto:info@mgacadamy.com"
-          className="flex items-center gap-2 transition-colors hover:text-amber-700"
+          className="flex items-center gap-2 transition-colors hover:text-[#0f347a]"
         >
           <svg
             className="h-3.5 w-3.5 text-gray-400"
@@ -23,7 +23,7 @@ export function TopBar() {
           <button
             type="button"
             aria-label="Shopping cart"
-            className="flex items-center gap-1.5 text-gray-600 transition-colors hover:text-amber-700"
+            className="flex items-center gap-1.5 text-gray-600 transition-colors hover:text-[#0f347a]"
           >
             <div className="relative flex flex-col items-center">
               <svg
@@ -36,7 +36,7 @@ export function TopBar() {
                 <path d="M6 7h12l1 12H5L6 7Z" />
                 <path d="M9 7V5a3 3 0 0 1 6 0v2" />
               </svg>
-              <span className="absolute -right-2 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#b68d3a] text-[10px] font-semibold text-white">
+              <span className="absolute -right-2 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#16a34a] text-[10px] font-semibold text-white">
                 0
               </span>
             </div>

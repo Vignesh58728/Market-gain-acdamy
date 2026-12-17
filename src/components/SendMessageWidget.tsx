@@ -43,23 +43,23 @@ export function SendMessageWidget() {
                 type="text"
                 required
                 placeholder="Your name"
-                className="w-full rounded border border-gray-200 px-3 py-2 text-xs text-gray-800 outline-none focus:border-[#b68d3a]"
+                className="w-full rounded border border-gray-200 px-3 py-2 text-xs text-gray-800 outline-none focus:border-[#0f347a]"
               />
               <input
                 type="email"
                 required
                 placeholder="Your email"
-                className="w-full rounded border border-gray-200 px-3 py-2 text-xs text-gray-800 outline-none focus:border-[#b68d3a]"
+                className="w-full rounded border border-gray-200 px-3 py-2 text-xs text-gray-800 outline-none focus:border-[#0f347a]"
               />
               <textarea
                 rows={3}
                 required
                 placeholder="How can we help you?"
-                className="w-full resize-none rounded border border-gray-200 px-3 py-2 text-xs text-gray-800 outline-none focus:border-[#b68d3a]"
+                className="w-full resize-none rounded border border-gray-200 px-3 py-2 text-xs text-gray-800 outline-none focus:border-[#0f347a]"
               />
               <button
                 type="submit"
-                className="w-full rounded bg-[#b28a3d] py-2 text-xs font-semibold text-white transition hover:bg-[#9c7732]"
+                className="w-full rounded bg-[#16a34a] py-2 text-xs font-semibold text-white transition hover:bg-[#15803d]"
               >
                 Send Message
               </button>
@@ -71,7 +71,7 @@ export function SendMessageWidget() {
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="rounded-t-md bg-[#e0b844] px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition hover:bg-[#cfa636]"
+        className="rounded-t-md bg-[#0f347a] px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition hover:bg-[#154296]"
       >
         Send message
       </button>
