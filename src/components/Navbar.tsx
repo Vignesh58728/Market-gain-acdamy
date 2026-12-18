@@ -9,8 +9,8 @@ const COURSE_ITEMS = [
 ]
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#home', active: true },
-  { label: 'About Us', href: '#about' },
+  { label: 'Home', href: '#home', page: 'home' as const },
+  { label: 'About Us', href: '#about', page: 'about' as const },
   { label: 'Courses', href: '#courses', hasDropdown: true },
   { label: 'Free Trading Resources', href: '#resources' },
   { label: 'Trading floor', href: '#trading-floor' },
@@ -18,7 +18,12 @@ const NAV_LINKS = [
   { label: 'Testimonials', href: '#testimonials' },
 ]
 
-export function Navbar() {
+interface NavbarProps {
+  activePage: 'home' | 'about'
+  onNavigate: (page: 'home' | 'about') => void
+}
+
+export function Navbar({ activePage, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [coursesOpen, setCoursesOpen] = useState(false)
 
@@ -26,7 +31,11 @@ export function Navbar() {
     <header className="sticky top-0 z-30 border-b border-gray-100 bg-white shadow-xs">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Brand Logo */}
-        <a href="#home" className="flex shrink-0 items-center">
+        <a
+          href="#home"
+          onClick={() => onNavigate('home')}
+          className="flex shrink-0 items-center"
+        >
           <img
             src={logo}
             alt="Market Gain Academy"
@@ -85,8 +94,16 @@ export function Navbar() {
               <a
                 key={item.label}
                 href={item.href}
+                onClick={(e) => {
+                  if (item.page) {
+                    e.preventDefault()
+                    onNavigate(item.page)
+                  } else if (activePage !== 'home') {
+                    onNavigate('home')
+                  }
+                }}
                 className={`text-[13.5px] font-medium transition-colors hover:text-[#16a34a] ${
-                  item.active ? 'text-[#16a34a]' : 'text-gray-800'
+                  item.page === activePage ? 'text-[#16a34a]' : 'text-gray-800'
                 }`}
               >
                 {item.label}
@@ -141,9 +158,17 @@ export function Navbar() {
               <a
                 key={item.label}
                 href={item.href}
-                onClick={() => setMobileOpen(false)}
+                onClick={(e) => {
+                  if (item.page) {
+                    e.preventDefault()
+                    onNavigate(item.page)
+                  } else if (activePage !== 'home') {
+                    onNavigate('home')
+                  }
+                  setMobileOpen(false)
+                }}
                 className={`text-sm font-medium ${
-                  item.active ? 'text-[#16a34a]' : 'text-gray-800'
+                  item.page === activePage ? 'text-[#16a34a]' : 'text-gray-800'
                 }`}
               >
                 {item.label}
