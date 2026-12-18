@@ -14,13 +14,15 @@ import { TrainingDetailsBanner } from './components/TrainingDetailsBanner'
 import { GoogleReviewsAndCtaSection } from './components/GoogleReviewsAndCtaSection'
 import { Footer } from './components/Footer'
 import { AboutPage } from './components/AboutPage'
+import { CoursesPage } from './components/CoursesPage'
+import { FreeResourcesPage } from './components/FreeResourcesPage'
 import { SendMessageWidget } from './components/SendMessageWidget'
 import { AdPopupModal } from './components/AdPopupModal'
 
 function App() {
-  const [activePage, setActivePage] = useState<'home' | 'about'>('home')
+  const [activePage, setActivePage] = useState<'home' | 'about' | 'courses' | 'resources'>('home')
 
-  const handleNavigate = (page: 'home' | 'about') => {
+  const handleNavigate = (page: 'home' | 'about' | 'courses' | 'resources') => {
     setActivePage(page)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -32,6 +34,10 @@ function App() {
       <main>
         {activePage === 'about' ? (
           <AboutPage />
+        ) : activePage === 'courses' ? (
+          <CoursesPage />
+        ) : activePage === 'resources' ? (
+          <FreeResourcesPage />
         ) : (
           <>
             <HeroSection />

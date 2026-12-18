@@ -11,16 +11,16 @@ const COURSE_ITEMS = [
 const NAV_LINKS = [
   { label: 'Home', href: '#home', page: 'home' as const },
   { label: 'About Us', href: '#about', page: 'about' as const },
-  { label: 'Courses', href: '#courses', hasDropdown: true },
-  { label: 'Free Trading Resources', href: '#resources' },
+  { label: 'Courses', href: '#courses', page: 'courses' as const, hasDropdown: true },
+  { label: 'Free Trading Resources', href: '#resources', page: 'resources' as const },
   { label: 'Trading floor', href: '#trading-floor' },
   { label: 'Gallery', href: '#gallery' },
   { label: 'Testimonials', href: '#testimonials' },
 ]
 
 interface NavbarProps {
-  activePage: 'home' | 'about'
-  onNavigate: (page: 'home' | 'about') => void
+  activePage: 'home' | 'about' | 'courses' | 'resources'
+  onNavigate: (page: 'home' | 'about' | 'courses' | 'resources') => void
 }
 
 export function Navbar({ activePage, onNavigate }: NavbarProps) {
@@ -55,8 +55,13 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
               >
                 <button
                   type="button"
-                  onClick={() => setCoursesOpen((prev) => !prev)}
-                  className="flex items-center gap-1 text-[13.5px] font-medium text-gray-800 transition-colors hover:text-[#16a34a]"
+                  onClick={() => {
+                    onNavigate('courses')
+                    setCoursesOpen((prev) => !prev)
+                  }}
+                  className={`flex items-center gap-1 text-[13.5px] font-medium transition-colors hover:text-[#16a34a] ${
+                    activePage === 'courses' ? 'text-[#16a34a]' : 'text-gray-800'
+                  }`}
                 >
                   <span>{item.label}</span>
                   <svg
@@ -81,6 +86,11 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                         <a
                           key={course}
                           href="#courses"
+                          onClick={(e) => {
+                            e.preventDefault()
+                            onNavigate('courses')
+                            setCoursesOpen(false)
+                          }}
                           className="block px-4 py-2 text-xs font-medium text-gray-700 transition-colors hover:bg-emerald-50 hover:text-[#16a34a]"
                         >
                           {course}
