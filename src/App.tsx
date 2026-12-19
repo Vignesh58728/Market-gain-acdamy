@@ -15,6 +15,7 @@ import { GoogleReviewsAndCtaSection } from './components/GoogleReviewsAndCtaSect
 import { Footer } from './components/Footer'
 import { AboutPage } from './components/AboutPage'
 import { CoursesPage } from './components/CoursesPage'
+import { CourseDetailPage } from './components/CourseDetailPage'
 import { FreeResourcesPage } from './components/FreeResourcesPage'
 import { TradingFloorPage } from './components/TradingFloorPage'
 import { GalleryPage } from './components/GalleryPage'
@@ -26,6 +27,10 @@ type PageKey =
   | 'home'
   | 'about'
   | 'courses'
+  | 'beginner-stock'
+  | 'price-action'
+  | 'options-mastery'
+  | 'live-mentorship'
   | 'resources'
   | 'trading-floor'
   | 'gallery'
@@ -49,6 +54,11 @@ function App() {
           <AboutPage />
         ) : activePage === 'courses' ? (
           <CoursesPage />
+        ) : activePage === 'beginner-stock' ||
+          activePage === 'price-action' ||
+          activePage === 'options-mastery' ||
+          activePage === 'live-mentorship' ? (
+          <CourseDetailPage key={activePage} courseSlug={activePage} />
         ) : activePage === 'resources' ? (
           <FreeResourcesPage />
         ) : activePage === 'trading-floor' ? (

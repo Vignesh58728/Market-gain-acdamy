@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import logo from '../assets/logo.jpg'
 
-const COURSE_ITEMS = [
-  'Beginner Stock Market',
-  'Price Action & Technical Analysis',
-  'Options & Derivatives Mastery',
-  'Live Mentorship Program',
+const COURSE_ITEMS: { label: string; page: PageKey }[] = [
+  { label: 'Beginner Stock Market', page: 'beginner-stock' },
+  { label: 'Price Action & Technical Analysis', page: 'price-action' },
+  { label: 'Options & Derivatives Mastery', page: 'options-mastery' },
+  { label: 'Live Mentorship Program', page: 'live-mentorship' },
 ]
 
 const NAV_LINKS = [
@@ -22,6 +22,10 @@ type PageKey =
   | 'home'
   | 'about'
   | 'courses'
+  | 'beginner-stock'
+  | 'price-action'
+  | 'options-mastery'
+  | 'live-mentorship'
   | 'resources'
   | 'trading-floor'
   | 'gallery'
@@ -70,7 +74,13 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                     setCoursesOpen((prev) => !prev)
                   }}
                   className={`flex items-center gap-1 text-[13.5px] font-medium transition-colors hover:text-[#16a34a] ${
-                    activePage === 'courses' ? 'text-[#16a34a]' : 'text-gray-800'
+                    activePage === 'courses' ||
+                    activePage === 'beginner-stock' ||
+                    activePage === 'price-action' ||
+                    activePage === 'options-mastery' ||
+                    activePage === 'live-mentorship'
+                      ? 'text-[#16a34a]'
+                      : 'text-gray-800'
                   }`}
                 >
                   <span>{item.label}</span>
@@ -94,16 +104,16 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                     <div className="rounded-md border border-gray-100 bg-white py-2 shadow-lg">
                       {COURSE_ITEMS.map((course) => (
                         <a
-                          key={course}
+                          key={course.label}
                           href="#courses"
                           onClick={(e) => {
                             e.preventDefault()
-                            onNavigate('courses')
+                            onNavigate(course.page)
                             setCoursesOpen(false)
                           }}
                           className="block px-4 py-2 text-xs font-medium text-gray-700 transition-colors hover:bg-emerald-50 hover:text-[#16a34a]"
                         >
-                          {course}
+                          {course.label}
                         </a>
                       ))}
                     </div>
