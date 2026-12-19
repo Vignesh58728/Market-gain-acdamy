@@ -16,13 +16,26 @@ import { Footer } from './components/Footer'
 import { AboutPage } from './components/AboutPage'
 import { CoursesPage } from './components/CoursesPage'
 import { FreeResourcesPage } from './components/FreeResourcesPage'
+import { TradingFloorPage } from './components/TradingFloorPage'
+import { GalleryPage } from './components/GalleryPage'
+import { TestimonialsPage } from './components/TestimonialsPage'
+import { ContactPage } from './components/ContactPage'
 import { SendMessageWidget } from './components/SendMessageWidget'
-import { AdPopupModal } from './components/AdPopupModal'
+
+type PageKey =
+  | 'home'
+  | 'about'
+  | 'courses'
+  | 'resources'
+  | 'trading-floor'
+  | 'gallery'
+  | 'testimonials'
+  | 'contact'
 
 function App() {
-  const [activePage, setActivePage] = useState<'home' | 'about' | 'courses' | 'resources'>('home')
+  const [activePage, setActivePage] = useState<PageKey>('home')
 
-  const handleNavigate = (page: 'home' | 'about' | 'courses' | 'resources') => {
+  const handleNavigate = (page: PageKey) => {
     setActivePage(page)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -38,6 +51,14 @@ function App() {
           <CoursesPage />
         ) : activePage === 'resources' ? (
           <FreeResourcesPage />
+        ) : activePage === 'trading-floor' ? (
+          <TradingFloorPage />
+        ) : activePage === 'gallery' ? (
+          <GalleryPage />
+        ) : activePage === 'testimonials' ? (
+          <TestimonialsPage />
+        ) : activePage === 'contact' ? (
+          <ContactPage />
         ) : (
           <>
             <HeroSection />
@@ -56,7 +77,6 @@ function App() {
       </main>
       <Footer />
       <SendMessageWidget />
-      <AdPopupModal />
     </div>
   )
 }

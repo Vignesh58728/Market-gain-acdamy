@@ -13,14 +13,24 @@ const NAV_LINKS = [
   { label: 'About Us', href: '#about', page: 'about' as const },
   { label: 'Courses', href: '#courses', page: 'courses' as const, hasDropdown: true },
   { label: 'Free Trading Resources', href: '#resources', page: 'resources' as const },
-  { label: 'Trading floor', href: '#trading-floor' },
-  { label: 'Gallery', href: '#gallery' },
-  { label: 'Testimonials', href: '#testimonials' },
+  { label: 'Trading floor', href: '#trading-floor', page: 'trading-floor' as const },
+  { label: 'Gallery', href: '#gallery', page: 'gallery' as const },
+  { label: 'Testimonials', href: '#testimonials', page: 'testimonials' as const },
 ]
 
+type PageKey =
+  | 'home'
+  | 'about'
+  | 'courses'
+  | 'resources'
+  | 'trading-floor'
+  | 'gallery'
+  | 'testimonials'
+  | 'contact'
+
 interface NavbarProps {
-  activePage: 'home' | 'about' | 'courses' | 'resources'
-  onNavigate: (page: 'home' | 'about' | 'courses' | 'resources') => void
+  activePage: PageKey
+  onNavigate: (page: PageKey) => void
 }
 
 export function Navbar({ activePage, onNavigate }: NavbarProps) {
@@ -123,7 +133,15 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
 
           <a
             href="#contact"
-            className="ml-2 rounded-xs border border-[#0f347a] px-6 py-2.5 text-[13px] font-semibold text-[#0f347a] transition-colors hover:bg-[#0f347a] hover:text-white"
+            onClick={(e) => {
+              e.preventDefault()
+              onNavigate('contact')
+            }}
+            className={`ml-2 rounded-xs border border-[#0f347a] px-6 py-2.5 text-[13px] font-semibold transition-colors ${
+              activePage === 'contact'
+                ? 'bg-[#0f347a] text-white'
+                : 'text-[#0f347a] hover:bg-[#0f347a] hover:text-white'
+            }`}
           >
             Contact Us
           </a>
@@ -186,7 +204,11 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
             ))}
             <a
               href="#contact"
-              onClick={() => setMobileOpen(false)}
+              onClick={(e) => {
+                e.preventDefault()
+                onNavigate('contact')
+                setMobileOpen(false)
+              }}
               className="mt-2 inline-block w-fit rounded-xs border border-[#0f347a] px-5 py-2 text-sm font-semibold text-[#0f347a]"
             >
               Contact Us
