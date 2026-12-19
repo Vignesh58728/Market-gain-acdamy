@@ -53,7 +53,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           <img
             src={logo}
             alt="Market Gain Academy"
-            className="h-12 w-auto object-contain sm:h-14"
+            className="h-16 w-auto object-contain sm:h-20"
           />
         </a>
 
