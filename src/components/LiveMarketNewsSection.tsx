@@ -120,20 +120,35 @@ export function LiveMarketNewsSection() {
   const [indices, setIndices] = useState<LiveIndexQuote[]>(FALLBACK_INDICES)
   const [news, setNews] = useState<MarketNewsItem[]>(FALLBACK_MARKET_NEWS)
 
-  const loadAll = useCallback(async () => {
-    const [indexData, newsData] = await Promise.all([
-      fetchLiveIndices(),
-      fetchLiveMarketNews(6),
-    ])
+  const loadIndices = useCallback(async () => {
+    const indexData = await fetchLiveIndices()
     setIndices(indexData)
+  }, [])
+
+  const loadNews = useCallback(async () => {
+    const newsData = await fetchLiveMarketNews(60)
     setNews(newsData)
   }, [])
 
   useEffect(() => {
-    loadAll()
-    const interval = window.setInterval(loadAll, 60000)
-    return () => window.clearInterval(interval)
-  }, [loadAll])
+    loadIndices()
+    loadNews()
+
+    const indexTimer = window.setInterval(loadIndices, 15000)
+    const newsTimer = window.setInterval(loadNews, 60000)
+
+    const onFocus = () => {
+      loadIndices()
+      loadNews()
+    }
+    window.addEventListener('focus', onFocus)
+
+    return () => {
+      window.clearInterval(indexTimer)
+      window.clearInterval(newsTimer)
+      window.removeEventListener('focus', onFocus)
+    }
+  }, [loadIndices, loadNews])
 
   return (
     <section id="market-news" className="bg-white py-16 sm:py-20">
@@ -212,8 +227,9 @@ export function LiveMarketNewsSection() {
           })}
         </div>
 
-        {/* Real Market News Cards With Images */}
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {/* Real Market News Cards With Images (50+ Daily Updates) */}
+        <div className="mt-10 max-h-[820px] overflow-y-auto pr-1">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {news.map((item) => (
             <a
               key={item.id}
@@ -256,6 +272,7 @@ export function LiveMarketNewsSection() {
               </div>
             </a>
           ))}
+          </div>
         </div>
       </div>
     </section>

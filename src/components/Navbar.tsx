@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { label: 'About Us', href: '#about', page: 'about' as const },
   { label: 'Courses', href: '#courses', page: 'courses' as const, hasDropdown: true },
   { label: 'Free Trading Resources', href: '#resources', page: 'resources' as const },
+  { label: 'Ebook', href: '#ebook', page: 'ebook' as const },
   { label: 'Trading floor', href: '#trading-floor', page: 'trading-floor' as const },
   { label: 'Gallery', href: '#gallery', page: 'gallery' as const },
   { label: 'Testimonials', href: '#testimonials', page: 'testimonials' as const },
@@ -27,6 +28,7 @@ type PageKey =
   | 'options-mastery'
   | 'live-mentorship'
   | 'resources'
+  | 'ebook'
   | 'trading-floor'
   | 'gallery'
   | 'testimonials'

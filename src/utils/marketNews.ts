@@ -9,6 +9,7 @@ export interface MarketNewsItem {
   link: string
   image: string
   publishedAt: string
+  pubTimeMs: number
 }
 
 export interface LiveIndexQuote {
@@ -41,12 +42,28 @@ interface Rss2JsonResponse {
 
 const FEEDS = [
   {
-    source: 'Economic Times',
+    source: 'ET Markets',
     url: 'https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms',
   },
   {
-    source: 'LiveMint',
+    source: 'ET Stocks',
+    url: 'https://economictimes.indiatimes.com/markets/stocks/rssfeeds/2146842.cms',
+  },
+  {
+    source: 'ET Commodities',
+    url: 'https://economictimes.indiatimes.com/markets/commodities/rssfeeds/1808152121.cms',
+  },
+  {
+    source: 'LiveMint Markets',
     url: 'https://www.livemint.com/rss/markets',
+  },
+  {
+    source: 'LiveMint Money',
+    url: 'https://www.livemint.com/rss/money',
+  },
+  {
+    source: 'LiveMint Companies',
+    url: 'https://www.livemint.com/rss/companies',
   },
 ]
 
@@ -113,6 +130,7 @@ export const FALLBACK_MARKET_NEWS: MarketNewsItem[] = [
     link: 'https://economictimes.indiatimes.com/markets',
     image: hero1,
     publishedAt: 'Live',
+    pubTimeMs: Date.now(),
   },
   {
     id: 'fallback-2',
@@ -121,6 +139,7 @@ export const FALLBACK_MARKET_NEWS: MarketNewsItem[] = [
     link: 'https://www.livemint.com/market',
     image: hero2,
     publishedAt: 'Live',
+    pubTimeMs: Date.now() - 1000,
   },
   {
     id: 'fallback-3',
@@ -129,6 +148,7 @@ export const FALLBACK_MARKET_NEWS: MarketNewsItem[] = [
     link: 'https://economictimes.indiatimes.com/markets/stocks',
     image: hero3,
     publishedAt: 'Live',
+    pubTimeMs: Date.now() - 2000,
   },
 ]
 
@@ -136,6 +156,14 @@ function extractImageFromDescription(html?: string): string | undefined {
   if (!html) return undefined
   const match = html.match(/<img[^>]+src=["']([^"']+)["']/i)
   return match?.[1]
+}
+
+function parseTimestamp(pubDate?: string): number {
+  if (!pubDate) return 0
+  const date = new Date(
+    pubDate.replace(' ', 'T') + (pubDate.includes('Z') ? '' : 'Z'),
+  )
+  return Number.isNaN(date.getTime()) ? 0 : date.getTime()
 }
 
 function formatDate(pubDate?: string): string {
@@ -155,9 +183,10 @@ function formatDate(pubDate?: string): string {
 async function fetchSingleIndex(
   cfg: (typeof INDEX_CONFIG)[number],
 ): Promise<LiveIndexQuote | null> {
-  const yahooUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(cfg.symbol)}?interval=5m&range=1d`
+  const ts = Date.now()
+  const yahooUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(cfg.symbol)}?interval=1m&range=1d&_=${ts}`
   const proxyUrls = [
-    `https://api.allorigins.win/raw?url=${encodeURIComponent(yahooUrl)}`,
+    `https://api.allorigins.win/raw?url=${encodeURIComponent(yahooUrl)}&_=${ts}`,
     `https://corsproxy.io/?${encodeURIComponent(yahooUrl)}`,
   ]
 
@@ -165,7 +194,10 @@ async function fetchSingleIndex(
     const controller = new AbortController()
     const timeout = window.setTimeout(() => controller.abort(), 7000)
     try {
-      const res = await fetch(url, { signal: controller.signal })
+      const res = await fetch(url, {
+        signal: controller.signal,
+        cache: 'no-store',
+      })
       if (!res.ok) continue
       const data = await res.json()
       const result = data?.chart?.result?.[0]
@@ -225,8 +257,8 @@ async function fetchFeed(
 
   try {
     const res = await fetch(
-      `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`,
-      { signal: controller.signal },
+      `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}&_=${Date.now()}`,
+      { signal: controller.signal, cache: 'no-store' },
     )
     if (!res.ok) return []
     const data = (await res.json()) as Rss2JsonResponse
@@ -234,7 +266,6 @@ async function fetchFeed(
 
     return data.items
       .filter((item) => item.title && item.link)
-      .slice(0, 4)
       .map((item, idx) => ({
         id: item.guid || `${source}-${idx}`,
         title: item.title!.trim(),
@@ -246,6 +277,7 @@ async function fetchFeed(
           extractImageFromDescription(item.description) ||
           hero1,
         publishedAt: formatDate(item.pubDate),
+        pubTimeMs: parseTimestamp(item.pubDate),
       }))
   } catch {
     return []
@@ -255,19 +287,27 @@ async function fetchFeed(
 }
 
 export async function fetchLiveMarketNews(
-  limit = 6,
+  limit = 60,
 ): Promise<MarketNewsItem[]> {
   const results = await Promise.all(
     FEEDS.map((f) => fetchFeed(f.url, f.source)),
   )
 
+  const seen = new Set<string>()
   const merged: MarketNewsItem[] = []
   const maxLen = Math.max(...results.map((r) => r.length), 0)
   for (let i = 0; i < maxLen; i += 1) {
     for (const list of results) {
-      if (list[i]) merged.push(list[i])
+      const item = list[i]
+      if (!item) continue
+      const key = item.title.toLowerCase()
+      if (seen.has(key)) continue
+      seen.add(key)
+      merged.push(item)
     }
   }
+
+  merged.sort((a, b) => b.pubTimeMs - a.pubTimeMs)
 
   return merged.length > 0
     ? merged.slice(0, limit)

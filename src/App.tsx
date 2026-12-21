@@ -18,6 +18,7 @@ import { AboutPage } from './components/AboutPage'
 import { CoursesPage } from './components/CoursesPage'
 import { CourseDetailPage } from './components/CourseDetailPage'
 import { FreeResourcesPage } from './components/FreeResourcesPage'
+import { EbookPage } from './components/EbookPage'
 import { TradingFloorPage } from './components/TradingFloorPage'
 import { GalleryPage } from './components/GalleryPage'
 import { TestimonialsPage } from './components/TestimonialsPage'
@@ -33,6 +34,7 @@ type PageKey =
   | 'options-mastery'
   | 'live-mentorship'
   | 'resources'
+  | 'ebook'
   | 'trading-floor'
   | 'gallery'
   | 'testimonials'
@@ -62,6 +64,8 @@ function App() {
           <CourseDetailPage key={activePage} courseSlug={activePage} />
         ) : activePage === 'resources' ? (
           <FreeResourcesPage />
+        ) : activePage === 'ebook' ? (
+          <EbookPage />
         ) : activePage === 'trading-floor' ? (
           <TradingFloorPage />
         ) : activePage === 'gallery' ? (
@@ -75,7 +79,7 @@ function App() {
             <HeroSection />
             <LiveMarketNewsSection />
             <FreeResourcesSection />
-            <AboutSection />
+            <AboutSection onViewMore={() => handleNavigate('about')} />
             <CoursesAudienceSection />
             <MainCoursesSection />
             <CourseDetailsBoxesSection />

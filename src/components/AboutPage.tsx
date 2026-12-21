@@ -1,3 +1,5 @@
+import aboutLogo from '../assets/about-logo.jpg'
+
 const TEAM_SLOTS = [1, 2, 3, 4]
 
 const SERVICES_ITEMS = [
@@ -71,8 +73,22 @@ export function AboutPage() {
       {/* 2. About Market Gain Academy (No Person Photo / Details) */}
       <section className="bg-white py-16 sm:py-24">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
-          {/* Empty Placeholder Box */}
-          <div className="min-h-[380px] w-full rounded-md bg-slate-100 shadow-lg ring-1 ring-slate-200 sm:min-h-[460px]" />
+          {/* Market Gain Academy 10+ Years Badge Box */}
+          <div className="flex min-h-[380px] w-full flex-col items-center justify-center rounded-md border border-slate-200 bg-white p-10 text-center shadow-lg sm:min-h-[460px]">
+            <img
+              src={aboutLogo}
+              alt="Market Gain Academy"
+              className="h-64 w-64 rounded-full object-cover shadow-md sm:h-72 sm:w-72"
+            />
+            <div className="mt-8 rounded-full bg-gradient-to-r from-[#0f347a] to-[#16a34a] px-7 py-3 text-white shadow-md">
+              <p className="text-base font-bold tracking-wider sm:text-lg">
+                10+ YEARS OF MARKET EXCELLENCE
+              </p>
+            </div>
+            <p className="mt-4 text-sm font-medium text-gray-500">
+              Trusted Stock Market Training &amp; Live Mentorship
+            </p>
+          </div>
 
           {/* About Description */}
           <div className="space-y-5">
