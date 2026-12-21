@@ -1,5 +1,19 @@
 @import "tailwindcss";
 
+@layer base {
+  body {
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 500;
+  }
+}
+
 @keyframes marquee-rtl {
   0% {
     transform: translateX(0%);

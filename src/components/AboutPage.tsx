@@ -1,5 +1,3 @@
-import courseAdvanced from '../assets/course-advanced.jpg'
-
 const TEAM_SLOTS = [1, 2, 3, 4]
 
 const SERVICES_ITEMS = [
@@ -62,7 +60,7 @@ export function AboutPage() {
           <p className="text-xs font-medium uppercase tracking-[0.26em] text-emerald-300 sm:text-sm">
             Learn Trading From Experts
           </p>
-          <h1 className="mt-3 text-3xl font-normal leading-snug tracking-tight text-white sm:text-4xl lg:text-[42px]">
+          <h1 className="mt-3 text-3xl font-medium leading-snug tracking-tight text-white sm:text-4xl lg:text-[42px]">
             Take the Next Step to
             <br />
             Investing &amp; Trading with Confidence
@@ -82,7 +80,7 @@ export function AboutPage() {
               <p className="text-xs font-medium uppercase tracking-[0.25em] text-gray-500">
                 ABOUT
               </p>
-              <h2 className="mt-2 text-3xl font-normal tracking-tight text-gray-900 sm:text-4xl">
+              <h2 className="mt-2 text-3xl font-medium tracking-tight text-gray-900 sm:text-4xl">
                 Market Gain Academy
               </h2>
             </div>
@@ -119,7 +117,7 @@ export function AboutPage() {
           <p className="text-xs font-medium uppercase tracking-[0.24em] text-gray-500">
             MEET
           </p>
-          <h2 className="mt-2 text-3xl font-normal tracking-tight text-gray-900 sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-medium tracking-tight text-gray-900 sm:text-4xl">
             Our Expert Team
           </h2>
           <p className="mt-4 text-xs font-medium uppercase tracking-[0.24em] text-gray-500">
@@ -146,7 +144,7 @@ export function AboutPage() {
         <div className="flex flex-col justify-center bg-[#0a162e] px-6 py-16 text-white sm:px-12 lg:px-16 lg:py-24">
           <div className="mx-auto max-w-lg space-y-8">
             <div>
-              <h3 className="text-2xl font-normal tracking-tight text-white sm:text-3xl">
+              <h3 className="text-2xl font-medium tracking-tight text-white sm:text-3xl">
                 Our Vision
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-gray-300">
@@ -155,7 +153,7 @@ export function AboutPage() {
             </div>
 
             <div>
-              <h3 className="text-2xl font-normal tracking-tight text-white sm:text-3xl">
+              <h3 className="text-2xl font-medium tracking-tight text-white sm:text-3xl">
                 Our Mission
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-gray-300">
@@ -165,7 +163,7 @@ export function AboutPage() {
             </div>
 
             <div>
-              <h3 className="text-2xl font-normal tracking-tight text-white sm:text-3xl">
+              <h3 className="text-2xl font-medium tracking-tight text-white sm:text-3xl">
                 Core Values
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-gray-300">
@@ -182,14 +180,7 @@ export function AboutPage() {
           </div>
         </div>
 
-        <div className="relative min-h-[340px] overflow-hidden bg-slate-900 lg:min-h-[520px]">
-          <img
-            src={courseAdvanced}
-            alt="Market Gain Academy Trading Analytics"
-            className="h-full w-full object-cover opacity-85"
-          />
-          <div className="absolute inset-0 bg-gradient-to-tr from-[#0a162e]/70 via-transparent to-emerald-900/30" />
-        </div>
+        <div className="min-h-[340px] bg-gradient-to-br from-[#0c2148] to-[#0f4f38] lg:min-h-[520px]" />
       </section>
 
       {/* 5. Why Choose Market Gain Academy? */}
@@ -198,7 +189,7 @@ export function AboutPage() {
           <p className="text-xs font-medium uppercase tracking-[0.24em] text-gray-500">
             SERVICES
           </p>
-          <h2 className="mt-2 text-3xl font-normal tracking-tight text-gray-900 sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-medium tracking-tight text-gray-900 sm:text-4xl">
             Why Choose Market Gain Academy?
           </h2>
 
@@ -208,7 +199,7 @@ export function AboutPage() {
                 <div className="flex h-24 w-24 items-center justify-center rounded-full bg-[#0f347a] text-emerald-400 shadow-md">
                   {item.icon}
                 </div>
-                <p className="mt-5 whitespace-pre-line text-base font-normal leading-snug text-gray-800">
+                <p className="mt-5 whitespace-pre-line text-base font-medium leading-snug text-gray-800">
                   {item.label}
                 </p>
               </div>

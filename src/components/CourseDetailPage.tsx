@@ -36,7 +36,7 @@ const COURSES_DATA: Record<CourseSlug, CourseData> = {
     title: 'Beginner Stock Market Course',
     badgeTop: 'Beginner',
     badgeBottom: 'Stock Market',
-    price: '₹10,000.00',
+    price: '₹14,999.00',
     image: coursePriceAction,
     intro:
       'Starting your stock market journey with the right foundation makes all the difference. Instead of relying on random tips or guesswork, learn how equities, indices, and market orders actually work from day one.',
@@ -362,7 +362,7 @@ export function CourseDetailPage({ courseSlug }: CourseDetailPageProps) {
           <p className="text-xs font-medium uppercase tracking-[0.26em] text-emerald-300 sm:text-sm">
             Learn Trading From Experts
           </p>
-          <h1 className="mt-3 text-3xl font-normal leading-snug tracking-tight text-white sm:text-4xl lg:text-[42px]">
+          <h1 className="mt-3 text-3xl font-medium leading-snug tracking-tight text-white sm:text-4xl lg:text-[42px]">
             Take the Next Step to
             <br />
             Investing &amp; Trading with Confidence
@@ -376,7 +376,7 @@ export function CourseDetailPage({ courseSlug }: CourseDetailPageProps) {
           {/* Left Main Content (8 cols) */}
           <div className="space-y-12 lg:col-span-8">
             <div>
-              <h2 className="text-3xl font-normal tracking-tight text-gray-900 sm:text-4xl">
+              <h2 className="text-3xl font-medium tracking-tight text-gray-900 sm:text-4xl">
                 {course.title}
               </h2>
 
@@ -395,7 +395,7 @@ export function CourseDetailPage({ courseSlug }: CourseDetailPageProps) {
 
             {/* What Is ... */}
             <div>
-              <h3 className="text-2xl font-normal tracking-tight text-gray-900 sm:text-3xl">
+              <h3 className="text-2xl font-medium tracking-tight text-gray-900 sm:text-3xl">
                 {course.whatIsTitle}
               </h3>
 
@@ -410,7 +410,7 @@ export function CourseDetailPage({ courseSlug }: CourseDetailPageProps) {
 
             {/* What Makes Our Course Unique? */}
             <div>
-              <h3 className="text-2xl font-normal leading-snug tracking-tight text-gray-900 sm:text-3xl">
+              <h3 className="text-2xl font-medium leading-snug tracking-tight text-gray-900 sm:text-3xl">
                 What Makes Our {course.title} Unique?
               </h3>
 
@@ -421,7 +421,7 @@ export function CourseDetailPage({ courseSlug }: CourseDetailPageProps) {
                     className="flex flex-col items-center justify-center rounded-md bg-gray-100 px-5 py-8 text-center"
                   >
                     <div className="mb-4 text-[#16a34a]">{item.icon}</div>
-                    <p className="whitespace-pre-line text-sm font-normal leading-snug text-gray-800">
+                    <p className="whitespace-pre-line text-sm font-medium leading-snug text-gray-800">
                       {item.title}
                     </p>
                   </div>
@@ -431,14 +431,14 @@ export function CourseDetailPage({ courseSlug }: CourseDetailPageProps) {
 
             {/* Topics covered in the course are: */}
             <div>
-              <h3 className="text-2xl font-normal tracking-tight text-gray-900 sm:text-3xl">
+              <h3 className="text-2xl font-medium tracking-tight text-gray-900 sm:text-3xl">
                 Topics covered in the course are:
               </h3>
 
               <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-2">
                 {/* Left Topics */}
                 <div>
-                  <h4 className="text-xl font-normal text-gray-900">
+                  <h4 className="text-xl font-medium text-gray-900">
                     {course.leftTopicsTitle}
                   </h4>
                   <ul className="mt-5 space-y-3">
@@ -463,7 +463,7 @@ export function CourseDetailPage({ courseSlug }: CourseDetailPageProps) {
 
                 {/* Right Accordion Topics */}
                 <div>
-                  <h4 className="text-xl font-normal text-gray-900">
+                  <h4 className="text-xl font-medium text-gray-900">
                     {course.rightTopicsTitle}
                   </h4>
                   <div className="mt-5 border border-gray-200">
@@ -535,7 +535,7 @@ export function CourseDetailPage({ courseSlug }: CourseDetailPageProps) {
 
             {/* Quick Contact Sidebar Form */}
             <div className="rounded-xs bg-gray-100 p-6">
-              <h3 className="text-2xl font-normal text-gray-900">
+              <h3 className="text-2xl font-medium text-gray-900">
                 Quick Contact
               </h3>
 

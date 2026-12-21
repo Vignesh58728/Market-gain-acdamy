@@ -101,7 +101,7 @@ export function MainCoursesSection() {
           <p className="text-xs font-medium tracking-[0.2em] text-gray-500 sm:text-sm">
             Courses After Completing Price Action
           </p>
-          <h2 className="mt-2 text-3xl font-normal tracking-tight text-gray-900 sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-medium tracking-tight text-gray-900 sm:text-4xl">
             Main Courses
           </h2>
         </div>
@@ -113,15 +113,7 @@ export function MainCoursesSection() {
               key={course.id}
               className="group flex flex-col items-center text-center"
             >
-              <div className="w-full overflow-hidden rounded-sm bg-slate-100 shadow-md">
-                <img
-                  src={course.image}
-                  alt={course.title}
-                  className={`aspect-[16/10] w-full object-cover transition duration-300 group-hover:scale-105 ${
-                    course.imagePosition ?? 'object-center'
-                  }`}
-                />
-              </div>
+              <div className="aspect-[16/10] w-full rounded-sm border border-slate-200 bg-slate-100 shadow-xs" />
 
               <h3 className="mt-5 text-lg font-medium text-gray-900">
                 {course.title}

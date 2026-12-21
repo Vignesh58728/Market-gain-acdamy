@@ -1,12 +1,9 @@
-import { useState } from 'react'
-import logo from '../assets/logo.jpg'
-
-interface TutorialVideo {
-  id: string
-  title: string
-  youtubeId: string
-  youtubeUrl: string
-}
+import { useEffect, useState } from 'react'
+import {
+  FALLBACK_CHANNEL_VIDEOS,
+  fetchLatestChannelVideos,
+  type ChannelVideo,
+} from '../utils/youtubeChannel'
 
 const QUESTION_BOXES = [
   'Are you a novice trader looking for some professional help?',
@@ -15,70 +12,25 @@ const QUESTION_BOXES = [
   'Are you a struggling trader losing money in trading?',
 ]
 
-const TUTORIAL_VIDEOS: TutorialVideo[] = [
-  {
-    id: 'tut-1',
-    title: 'Intraday Trading Strategies!! Share Market',
-    youtubeId: 'voAzvhY0NH0',
-    youtubeUrl: 'https://youtu.be/voAzvhY0NH0?si=lFOeIXUERFTx-afe',
-  },
-  {
-    id: 'tut-2',
-    title: 'Introduction To Candle Stick Pattern',
-    youtubeId: 'dyfhD7JAp1o',
-    youtubeUrl: 'https://youtu.be/dyfhD7JAp1o?si=IOXJCOzgnFdREdXV',
-  },
-  {
-    id: 'tut-3',
-    title: 'How Support and Resistance Is Formed?',
-    youtubeId: 'XpP8apQdqCQ',
-    youtubeUrl: 'https://youtu.be/XpP8apQdqCQ?si=R-uRtB6fPzCa8vx6',
-  },
-  {
-    id: 'tut-4',
-    title: '5 Types Of Trading Methods | Trading Guide',
-    youtubeId: 'voAzvhY0NH0',
-    youtubeUrl: 'https://youtu.be/voAzvhY0NH0?si=lFOeIXUERFTx-afe',
-  },
-  {
-    id: 'tut-5',
-    title: 'Price Action & Risk Management Basics',
-    youtubeId: 'dyfhD7JAp1o',
-    youtubeUrl: 'https://youtu.be/dyfhD7JAp1o?si=IOXJCOzgnFdREdXV',
-  },
-  {
-    id: 'tut-6',
-    title: 'Introduction to Option Trading Strategies',
-    youtubeId: 'XpP8apQdqCQ',
-    youtubeUrl: 'https://youtu.be/XpP8apQdqCQ?si=R-uRtB6fPzCa8vx6',
-  },
-]
-
-const BLOG_POSTS = [
-  {
-    date: 'February 13, 2026',
-    title: 'PRE-MARKET REPORT – 13 FEBRUARY 2026',
-    excerpt: 'HERE ARE SOME FACTS TO KNOW BEFORE MARKET OPENS...',
-  },
-  {
-    date: 'February 12, 2026',
-    title: 'PRE-MARKET REPORT – 12 FEBRUARY 2026',
-    excerpt: 'HERE ARE SOME FACTS TO KNOW BEFORE MARKET OPENS...',
-  },
-  {
-    date: 'February 11, 2026',
-    title: 'PRE-MARKET REPORT – 11 FEBRUARY 2026',
-    excerpt: 'HERE ARE SOME FACTS TO KNOW BEFORE MARKET OPENS...',
-  },
-  {
-    date: 'February 10, 2026',
-    title: 'PRE-MARKET REPORT – 10 FEBRUARY 2026',
-    excerpt: 'HERE ARE SOME FACTS TO KNOW BEFORE MARKET OPENS...',
-  },
-]
+const BLOG_BOXES = [1, 2, 3, 4]
 
 export function FreeResourcesPage() {
+  const [videos, setVideos] = useState<ChannelVideo[]>(
+    FALLBACK_CHANNEL_VIDEOS.slice(0, 6),
+  )
   const [playingId, setPlayingId] = useState<string | null>(null)
+
+  useEffect(() => {
+    let active = true
+    fetchLatestChannelVideos(6).then((latest) => {
+      if (active && latest.length > 0) {
+        setVideos(latest)
+      }
+    })
+    return () => {
+      active = false
+    }
+  }, [])
 
   return (
     <div className="bg-white">
@@ -93,7 +45,7 @@ export function FreeResourcesPage() {
           <p className="text-xs font-medium uppercase tracking-[0.26em] text-emerald-300 sm:text-sm">
             Free Trading Resources
           </p>
-          <h1 className="mt-3 text-3xl font-normal leading-snug tracking-tight text-white sm:text-4xl lg:text-[42px]">
+          <h1 className="mt-3 text-3xl font-medium leading-snug tracking-tight text-white sm:text-4xl lg:text-[42px]">
             Learn Cutting-Edge Trading Strategies
             <br />
             to Dominate the Markets
@@ -105,7 +57,7 @@ export function FreeResourcesPage() {
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h2 className="text-3xl font-normal tracking-tight text-gray-900 sm:text-4xl">
+            <h2 className="text-3xl font-medium tracking-tight text-gray-900 sm:text-4xl">
               Free Trading Videos and Tutorials
             </h2>
             <p className="mx-auto mt-4 max-w-4xl text-sm leading-relaxed text-gray-500">
@@ -140,12 +92,12 @@ export function FreeResourcesPage() {
       {/* 3. Trading Tutorials ( Tamil ) */}
       <section id="tutorials-grid" className="bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center text-3xl font-normal tracking-tight text-gray-900 sm:text-4xl">
+          <h2 className="text-center text-3xl font-medium tracking-tight text-gray-900 sm:text-4xl">
             Trading Tutorials ( Tamil )
           </h2>
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {TUTORIAL_VIDEOS.map((video) =>
+            {videos.map((video) =>
               playingId === video.id ? (
                 <div
                   key={video.id}
@@ -215,7 +167,7 @@ export function FreeResourcesPage() {
       <section className="bg-gray-50 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h2 className="text-3xl font-normal tracking-tight text-gray-900 sm:text-4xl">
+            <h2 className="text-3xl font-medium tracking-tight text-gray-900 sm:text-4xl">
               Blog
             </h2>
             <p className="mx-auto mt-3 max-w-3xl text-sm leading-relaxed text-gray-500">
@@ -227,35 +179,11 @@ export function FreeResourcesPage() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {BLOG_POSTS.map((post) => (
-              <article
-                key={post.title}
-                className="overflow-hidden rounded-sm border border-gray-100 bg-white shadow-md transition hover:-translate-y-1 hover:shadow-lg"
-              >
-                <div className="relative flex flex-col items-center justify-center border-b border-gray-100 bg-white px-4 py-6">
-                  <span className="absolute right-3 top-3 rounded-full bg-[#0f347a] px-2.5 py-0.5 text-[10px] font-semibold text-white">
-                    Market Gain Academy
-                  </span>
-                  <img
-                    src={logo}
-                    alt="Market Gain Academy"
-                    className="mt-3 h-16 w-auto object-contain"
-                  />
-                  <p className="mt-3 text-center font-serif text-[10px] font-bold tracking-wide text-gray-800">
-                    {post.title}
-                  </p>
-                </div>
-
-                <div className="p-5">
-                  <p className="text-xs text-gray-400">{post.date}</p>
-                  <h3 className="mt-2 text-sm font-bold leading-snug text-gray-900">
-                    {post.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-gray-500">
-                    {post.excerpt}
-                  </p>
-                </div>
-              </article>
+            {BLOG_BOXES.map((box) => (
+              <div
+                key={box}
+                className="min-h-[280px] rounded-sm border border-gray-200 bg-white shadow-md"
+              />
             ))}
           </div>
         </div>
@@ -264,7 +192,7 @@ export function FreeResourcesPage() {
       {/* 5. Bottom Dark CTA Strip */}
       <section className="w-full bg-[#0a1324] py-14 text-center text-white sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-normal leading-snug tracking-tight text-white sm:text-3xl">
+          <h2 className="text-2xl font-medium leading-snug tracking-tight text-white sm:text-3xl">
             Gain insight into the trading markets with our free trading
             <br className="hidden sm:inline" /> resources
           </h2>

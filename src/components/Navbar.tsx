@@ -73,7 +73,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                     onNavigate('courses')
                     setCoursesOpen((prev) => !prev)
                   }}
-                  className={`flex items-center gap-1 text-[13.5px] font-medium transition-colors hover:text-[#16a34a] ${
+                  className={`flex items-center gap-1 text-[15px] font-medium transition-colors hover:text-[#16a34a] ${
                     activePage === 'courses' ||
                     activePage === 'beginner-stock' ||
                     activePage === 'price-action' ||
@@ -111,7 +111,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                             onNavigate(course.page)
                             setCoursesOpen(false)
                           }}
-                          className="block px-4 py-2 text-xs font-medium text-gray-700 transition-colors hover:bg-emerald-50 hover:text-[#16a34a]"
+                          className="block px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-emerald-50 hover:text-[#16a34a]"
                         >
                           {course.label}
                         </a>
@@ -132,7 +132,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                     onNavigate('home')
                   }
                 }}
-                className={`text-[13.5px] font-medium transition-colors hover:text-[#16a34a] ${
+                className={`text-[15px] font-medium transition-colors hover:text-[#16a34a] ${
                   item.page === activePage ? 'text-[#16a34a]' : 'text-gray-800'
                 }`}
               >
@@ -147,7 +147,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
               e.preventDefault()
               onNavigate('contact')
             }}
-            className={`ml-2 rounded-xs border border-[#0f347a] px-6 py-2.5 text-[13px] font-semibold transition-colors ${
+            className={`ml-2 rounded-xs border border-[#0f347a] px-6 py-2.5 text-[15px] font-semibold transition-colors ${
               activePage === 'contact'
                 ? 'bg-[#0f347a] text-white'
                 : 'text-[#0f347a] hover:bg-[#0f347a] hover:text-white'
@@ -205,7 +205,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                   }
                   setMobileOpen(false)
                 }}
-                className={`text-sm font-medium ${
+                className={`text-base font-medium ${
                   item.page === activePage ? 'text-[#16a34a]' : 'text-gray-800'
                 }`}
               >
@@ -219,7 +219,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                 onNavigate('contact')
                 setMobileOpen(false)
               }}
-              className="mt-2 inline-block w-fit rounded-xs border border-[#0f347a] px-5 py-2 text-sm font-semibold text-[#0f347a]"
+              className="mt-2 inline-block w-fit rounded-xs border border-[#0f347a] px-5 py-2 text-base font-semibold text-[#0f347a]"
             >
               Contact Us
             </a>

@@ -106,7 +106,7 @@ export function CoursesPage() {
           <p className="text-xs font-medium uppercase tracking-[0.26em] text-emerald-300 sm:text-sm">
             Market Gain Academy
           </p>
-          <h1 className="mt-2.5 text-3xl font-normal tracking-tight text-white sm:text-4xl lg:text-[42px]">
+          <h1 className="mt-2.5 text-3xl font-medium tracking-tight text-white sm:text-4xl lg:text-[42px]">
             Courses
           </h1>
         </div>
@@ -119,7 +119,7 @@ export function CoursesPage() {
             <p className="text-xs font-medium tracking-[0.2em] text-gray-500 sm:text-sm">
               Courses After Completing Price Action
             </p>
-            <h2 className="mt-2 text-3xl font-normal tracking-tight text-gray-900 sm:text-4xl">
+            <h2 className="mt-2 text-3xl font-medium tracking-tight text-gray-900 sm:text-4xl">
               Main Courses
             </h2>
           </div>

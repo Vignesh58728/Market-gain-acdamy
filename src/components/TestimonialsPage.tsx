@@ -6,7 +6,7 @@ export function TestimonialsPage() {
       {/* 1. Student's Testimonial Banner */}
       <section className="bg-[#0a1324] py-14 text-center text-white sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-normal tracking-tight text-white sm:text-4xl lg:text-[42px]">
+          <h1 className="text-3xl font-medium tracking-tight text-white sm:text-4xl lg:text-[42px]">
             Student&apos;s{' '}
             <span className="font-bold text-[#22c55e]">Testimonial</span>
           </h1>

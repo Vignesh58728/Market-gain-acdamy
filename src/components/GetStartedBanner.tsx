@@ -43,7 +43,7 @@ export function GetStartedBanner() {
 
       {/* Centered Content */}
       <div className="relative z-10 mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-normal leading-snug tracking-tight text-white sm:text-4xl">
+        <h2 className="text-3xl font-medium leading-snug tracking-tight text-white sm:text-4xl">
           Interested to Invest in the Stock
           <br />
           Market? But Don&apos;t Know Where to

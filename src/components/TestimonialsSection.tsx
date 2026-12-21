@@ -7,7 +7,7 @@ export function TestimonialsSection() {
           <p className="text-xs font-medium uppercase tracking-[0.22em] text-gray-500 sm:text-sm">
             <span className="font-semibold text-[#16a34a]">50,000 +</span> HAPPY USERS
           </p>
-          <h2 className="mt-2.5 text-3xl font-normal tracking-tight text-gray-800 sm:text-4xl">
+          <h2 className="mt-2.5 text-3xl font-medium tracking-tight text-gray-800 sm:text-4xl">
             What People Are Saying About Market Gain Academy
           </h2>
         </div>

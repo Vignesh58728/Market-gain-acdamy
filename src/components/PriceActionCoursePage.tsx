@@ -165,7 +165,7 @@ export function PriceActionCoursePage() {
           <p className="text-xs font-medium uppercase tracking-[0.26em] text-emerald-300 sm:text-sm">
             Learn Trading From Experts
           </p>
-          <h1 className="mt-3 text-3xl font-normal leading-snug tracking-tight text-white sm:text-4xl lg:text-[42px]">
+          <h1 className="mt-3 text-3xl font-medium leading-snug tracking-tight text-white sm:text-4xl lg:text-[42px]">
             Take the Next Step to
             <br />
             Investing &amp; Trading with Confidence
@@ -179,7 +179,7 @@ export function PriceActionCoursePage() {
           {/* Left Main Content (8 cols) */}
           <div className="space-y-12 lg:col-span-8">
             <div>
-              <h2 className="text-3xl font-normal tracking-tight text-gray-900 sm:text-4xl">
+              <h2 className="text-3xl font-medium tracking-tight text-gray-900 sm:text-4xl">
                 Price Action Trading Course
               </h2>
 
@@ -202,7 +202,7 @@ export function PriceActionCoursePage() {
 
             {/* What Is Price Action Trading? */}
             <div>
-              <h3 className="text-2xl font-normal tracking-tight text-gray-900 sm:text-3xl">
+              <h3 className="text-2xl font-medium tracking-tight text-gray-900 sm:text-3xl">
                 What Is Price Action Trading?
               </h3>
 
@@ -228,7 +228,7 @@ export function PriceActionCoursePage() {
 
             {/* What Makes Our Price Action Trading Course Unique? */}
             <div>
-              <h3 className="text-2xl font-normal leading-snug tracking-tight text-gray-900 sm:text-3xl">
+              <h3 className="text-2xl font-medium leading-snug tracking-tight text-gray-900 sm:text-3xl">
                 What Makes Our Price Action Trading Course Unique?
               </h3>
 
@@ -239,7 +239,7 @@ export function PriceActionCoursePage() {
                     className="flex flex-col items-center justify-center rounded-md bg-gray-100 px-5 py-8 text-center"
                   >
                     <div className="mb-4 text-[#16a34a]">{item.icon}</div>
-                    <p className="whitespace-pre-line text-sm font-normal leading-snug text-gray-800">
+                    <p className="whitespace-pre-line text-sm font-medium leading-snug text-gray-800">
                       {item.title}
                     </p>
                   </div>
@@ -249,14 +249,14 @@ export function PriceActionCoursePage() {
 
             {/* Topics covered in the course are: */}
             <div>
-              <h3 className="text-2xl font-normal tracking-tight text-gray-900 sm:text-3xl">
+              <h3 className="text-2xl font-medium tracking-tight text-gray-900 sm:text-3xl">
                 Topics covered in the course are:
               </h3>
 
               <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-2">
                 {/* Fundamental Analysis */}
                 <div>
-                  <h4 className="text-xl font-normal text-gray-900">
+                  <h4 className="text-xl font-medium text-gray-900">
                     Fundamental Analysis
                   </h4>
                   <ul className="mt-5 space-y-3">
@@ -281,7 +281,7 @@ export function PriceActionCoursePage() {
 
                 {/* Technical Analysis Accordion */}
                 <div>
-                  <h4 className="text-xl font-normal text-gray-900">
+                  <h4 className="text-xl font-medium text-gray-900">
                     Technical Analysis
                   </h4>
                   <div className="mt-5 border border-gray-200">
@@ -353,7 +353,7 @@ export function PriceActionCoursePage() {
 
             {/* Quick Contact Sidebar Form */}
             <div className="rounded-xs bg-gray-100 p-6">
-              <h3 className="text-2xl font-normal text-gray-900">
+              <h3 className="text-2xl font-medium text-gray-900">
                 Quick Contact
               </h3>
 

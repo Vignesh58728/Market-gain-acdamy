@@ -1,6 +1,3 @@
-import courseAdvanced from '../assets/course-advanced.jpg'
-import coursePriceAction from '../assets/course-price-action.jpg'
-
 const PILLARS = [
   {
     title: 'Learn',
@@ -74,7 +71,7 @@ export function TradingFloorPage() {
           <p className="text-xs font-medium uppercase tracking-[0.26em] text-emerald-300 sm:text-sm">
             Trading Floor
           </p>
-          <h1 className="mt-3 text-3xl font-normal leading-snug tracking-tight text-white sm:text-4xl lg:text-[42px]">
+          <h1 className="mt-3 text-3xl font-medium leading-snug tracking-tight text-white sm:text-4xl lg:text-[42px]">
             An Opportunity to Practice
             <br />
             What You Have Learnt
@@ -86,7 +83,7 @@ export function TradingFloorPage() {
       <section className="bg-white py-16 sm:py-24">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
           <div className="space-y-5">
-            <h2 className="text-3xl font-normal leading-snug tracking-tight text-gray-900 sm:text-4xl">
+            <h2 className="text-3xl font-medium leading-snug tracking-tight text-gray-900 sm:text-4xl">
               Exclusive Trading Floor For Our Students
             </h2>
 
@@ -106,20 +103,14 @@ export function TradingFloorPage() {
             </p>
           </div>
 
-          <div className="overflow-hidden rounded-lg shadow-xl">
-            <img
-              src={courseAdvanced}
-              alt="Exclusive Trading Floor Classroom"
-              className="aspect-[16/10] w-full object-cover"
-            />
-          </div>
+          <div className="aspect-[16/10] w-full rounded-lg border border-slate-200 bg-slate-100 shadow-xs" />
         </div>
       </section>
 
       {/* 3. Join Our Course & Lifetime Access (Learn, Trade, Develop) */}
       <section className="bg-gray-50 py-16 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-normal tracking-tight text-gray-900 sm:text-4xl">
+          <h2 className="text-3xl font-medium tracking-tight text-gray-900 sm:text-4xl">
             Join Our Course and Get Lifetime Access to Our Trading Floor!!!
           </h2>
           <p className="mx-auto mt-3 max-w-4xl text-sm text-gray-500">
@@ -134,7 +125,7 @@ export function TradingFloorPage() {
                 <div className="flex h-24 w-24 items-center justify-center rounded-full bg-[#0f347a] text-emerald-400 shadow-md">
                   {item.icon}
                 </div>
-                <h3 className="mt-6 text-xl font-normal text-gray-900">
+                <h3 className="mt-6 text-xl font-medium text-gray-900">
                   {item.title}
                 </h3>
                 <p className="mt-3 max-w-xs text-sm leading-relaxed text-gray-500">
@@ -149,16 +140,10 @@ export function TradingFloorPage() {
       {/* 4. Benefits of Our Trading Floor */}
       <section className="bg-white py-16 sm:py-24">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
-          <div className="overflow-hidden rounded-lg shadow-xl">
-            <img
-              src={coursePriceAction}
-              alt="Benefits of Market Gain Academy Trading Floor"
-              className="aspect-[16/10] w-full object-cover"
-            />
-          </div>
+          <div className="aspect-[16/10] w-full rounded-lg border border-slate-200 bg-slate-100 shadow-xs" />
 
           <div className="space-y-5">
-            <h2 className="text-3xl font-normal leading-snug tracking-tight text-gray-900 sm:text-4xl">
+            <h2 className="text-3xl font-medium leading-snug tracking-tight text-gray-900 sm:text-4xl">
               Benefits of Our Trading Floor
             </h2>
 
@@ -195,7 +180,7 @@ export function TradingFloorPage() {
       {/* 5. Bottom Dark CTA Strip */}
       <section className="w-full bg-[#0a1324] py-14 text-center text-white sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-normal tracking-tight text-white sm:text-3xl">
+          <h2 className="text-2xl font-medium tracking-tight text-white sm:text-3xl">
             An Inside Look of Our Trading Floor in Chennai!!!
           </h2>
           <div className="mt-7">

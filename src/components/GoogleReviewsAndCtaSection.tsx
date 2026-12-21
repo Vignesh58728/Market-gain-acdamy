@@ -50,7 +50,7 @@ export function GoogleReviewsAndCtaSection() {
             ))}
           </div>
 
-          <p className="mt-2.5 text-2xl font-normal text-gray-800 sm:text-3xl">
+          <p className="mt-2.5 text-2xl font-medium text-gray-800 sm:text-3xl">
             0 Reviews
           </p>
 
@@ -74,7 +74,7 @@ export function GoogleReviewsAndCtaSection() {
             <p className="text-xs font-medium uppercase tracking-[0.16em] text-emerald-300">
               INTERESTED TO INVEST IN THE STOCK MARKET?
             </p>
-            <h3 className="mt-1 text-xl font-normal text-white sm:text-2xl">
+            <h3 className="mt-1 text-xl font-medium text-white sm:text-2xl">
               But Don&apos;t Know Where to Start?
             </h3>
           </div>

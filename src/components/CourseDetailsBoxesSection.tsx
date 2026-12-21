@@ -11,7 +11,7 @@ export function CourseDetailsBoxesSection() {
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#16a34a]">
               Learn • Trade • Grow
             </p>
-            <h2 className="mt-2 text-3xl font-normal tracking-tight text-gray-900 sm:text-4xl">
+            <h2 className="mt-2 text-3xl font-medium tracking-tight text-gray-900 sm:text-4xl">
               Course Highlights
             </h2>
           </div>
@@ -22,11 +22,7 @@ export function CourseDetailsBoxesSection() {
                 <div
                   key={`highlight-${num}-${idx}`}
                   className="flex h-24 w-64 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#16a34a]/60 hover:shadow-md sm:w-72"
-                >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-md bg-[#0f347a] text-base font-bold text-white">
-                    {num}
-                  </span>
-                </div>
+                />
               ))}
             </div>
           </div>
@@ -35,7 +31,7 @@ export function CourseDetailsBoxesSection() {
         {/* Special Benefits Included Marquee (Full Desktop Width, Right to Left) */}
         <div>
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <h3 className="text-center text-2xl font-normal tracking-tight text-gray-900 sm:text-3xl">
+            <h3 className="text-center text-2xl font-medium tracking-tight text-gray-900 sm:text-3xl">
               Special Benefits Included
             </h3>
           </div>
@@ -46,11 +42,7 @@ export function CourseDetailsBoxesSection() {
                 <div
                   key={`benefit-${num}-${idx}`}
                   className="flex h-24 w-56 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#16a34a]/60 hover:shadow-md sm:w-64"
-                >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#16a34a] text-sm font-bold text-white">
-                    {num}
-                  </span>
-                </div>
+                />
               ))}
             </div>
           </div>

@@ -32,7 +32,7 @@ export function GalleryPage() {
         </svg>
 
         <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <h1 className="text-3xl font-normal tracking-tight text-white sm:text-4xl lg:text-[42px]">
+          <h1 className="text-3xl font-medium tracking-tight text-white sm:text-4xl lg:text-[42px]">
             Our <span className="font-bold text-[#22c55e]">Gallery</span>
           </h1>
         </div>

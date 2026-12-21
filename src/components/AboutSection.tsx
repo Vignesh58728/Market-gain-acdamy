@@ -4,11 +4,11 @@ export function AboutSection() {
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
         {/* Left Copy */}
         <div className="max-w-xl">
-          <p className="text-sm font-normal tracking-[0.22em] text-gray-500">
+          <p className="text-sm font-medium tracking-[0.22em] text-gray-500">
             Market Gain Academy
           </p>
 
-          <h2 className="mt-3 text-3xl font-normal leading-snug tracking-tight text-gray-900 sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-medium leading-snug tracking-tight text-gray-900 sm:text-4xl">
             Work Smarter, Not Harder,
             <br />
             Learn to Trade

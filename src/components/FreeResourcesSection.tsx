@@ -1,51 +1,28 @@
-import { useState } from 'react'
-
-interface VideoResource {
-  id: string
-  title: string
-  badge: string
-  views: string
-  accent: string
-  duration: string
-  youtubeId?: string
-  youtubeUrl?: string
-}
-
-const VIDEO_RESOURCES: VideoResource[] = [
-  {
-    id: 'intraday-strategies',
-    title: 'Intraday Trading Strategies!! Share Market',
-    badge: '₹500 TO ₹1000 IN INTRADAY',
-    views: '500K+ VIEWS',
-    accent: 'from-amber-500/25 via-slate-900 to-slate-950',
-    duration: '14:25',
-    youtubeId: 'voAzvhY0NH0',
-    youtubeUrl: 'https://youtu.be/voAzvhY0NH0?si=lFOeIXUERFTx-afe',
-  },
-  {
-    id: 'candlestick-pattern',
-    title: 'Introduction To Candle Stick Pattern',
-    badge: 'CANDLE STICKS PATTERN',
-    views: '1 MILLION+ VIEWS',
-    accent: 'from-emerald-500/20 via-slate-900 to-slate-950',
-    duration: '18:40',
-    youtubeId: 'dyfhD7JAp1o',
-    youtubeUrl: 'https://youtu.be/dyfhD7JAp1o?si=IOXJCOzgnFdREdXV',
-  },
-  {
-    id: 'support-resistance',
-    title: 'How Support and Resistance Is Formed?',
-    badge: 'SUPPORT & RESISTANCE',
-    views: '500K+ VIEWS',
-    accent: 'from-sky-500/25 via-slate-900 to-slate-950',
-    duration: '16:10',
-    youtubeId: 'XpP8apQdqCQ',
-    youtubeUrl: 'https://youtu.be/XpP8apQdqCQ?si=R-uRtB6fPzCa8vx6',
-  },
-]
+import { useEffect, useState } from 'react'
+import {
+  CHANNEL_VIDEOS_URL,
+  FALLBACK_CHANNEL_VIDEOS,
+  fetchLatestChannelVideos,
+  type ChannelVideo,
+} from '../utils/youtubeChannel'
 
 export function FreeResourcesSection() {
+  const [videos, setVideos] = useState<ChannelVideo[]>(
+    FALLBACK_CHANNEL_VIDEOS.slice(0, 3),
+  )
   const [playingId, setPlayingId] = useState<string | null>(null)
+
+  useEffect(() => {
+    let active = true
+    fetchLatestChannelVideos(3).then((latest) => {
+      if (active && latest.length > 0) {
+        setVideos(latest)
+      }
+    })
+    return () => {
+      active = false
+    }
+  }, [])
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -56,7 +33,7 @@ export function FreeResourcesSection() {
       <div className="mx-auto w-full max-w-[1520px] px-4 sm:px-8 lg:px-12">
         {/* Section Heading */}
         <div className="text-center">
-          <h2 className="text-3xl font-normal tracking-tight text-gray-800 sm:text-4xl">
+          <h2 className="text-3xl font-medium tracking-tight text-gray-800 sm:text-4xl">
             Our Free Trading Resources
           </h2>
           <p className="mt-2.5 text-sm text-gray-500">
@@ -66,8 +43,8 @@ export function FreeResourcesSection() {
 
         {/* 3-Column Video Grid */}
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
-          {VIDEO_RESOURCES.map((video) =>
-            playingId === video.id && video.youtubeId ? (
+          {videos.map((video) =>
+            playingId === video.id ? (
               <div
                 key={video.id}
                 className="aspect-video overflow-hidden bg-black shadow-md"
@@ -94,9 +71,6 @@ export function FreeResourcesSection() {
                 }}
                 className="group relative aspect-video cursor-pointer overflow-hidden bg-slate-900 shadow-md transition hover:-translate-y-0.5 hover:shadow-xl"
               >
-              {/* Thumbnail Backdrop */}
-              <div className={`absolute inset-0 bg-gradient-to-br ${video.accent}`} />
-              {video.youtubeId && (
                 <img
                   src={`https://img.youtube.com/vi/${video.youtubeId}/maxresdefault.jpg`}
                   onError={(e) => {
@@ -105,38 +79,18 @@ export function FreeResourcesSection() {
                   alt={video.title}
                   className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105"
                 />
-              )}
 
-              {/* Subtle Chart Bars Decoration */}
-              <svg
-                className="absolute inset-0 h-full w-full opacity-20"
-                viewBox="0 0 320 180"
-                preserveAspectRatio="none"
-                fill="none"
-              >
-                <polyline
-                  points="10,145 75,115 130,130 195,70 255,90 310,40"
-                  stroke="#e0a326"
-                  strokeWidth="2.5"
-                />
-                <rect x="40" y="110" width="10" height="45" fill="#22c55e" fillOpacity="0.45" />
-                <rect x="65" y="95" width="10" height="60" fill="#ef4444" fillOpacity="0.45" />
-                <rect x="90" y="85" width="10" height="70" fill="#22c55e" fillOpacity="0.45" />
-                <rect x="115" y="100" width="10" height="55" fill="#22c55e" fillOpacity="0.45" />
-              </svg>
-
-              {/* Center Red Play Button */}
-              <div className="relative z-10 flex h-full items-center justify-center">
-                <div className="flex h-12 w-16 items-center justify-center rounded-xl bg-red-600 shadow-lg transition group-hover:scale-105 group-hover:bg-red-500">
-                  <svg className="h-6 w-6 fill-white" viewBox="0 0 24 24">
-                    <path d="M8 5v14l11-7-11-7Z" />
-                  </svg>
+                {/* Center Red Play Button */}
+                <div className="relative z-10 flex h-full items-center justify-center">
+                  <div className="flex h-12 w-16 items-center justify-center rounded-xl bg-red-600 shadow-lg transition group-hover:scale-105 group-hover:bg-red-500">
+                    <svg className="h-6 w-6 fill-white" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7-11-7Z" />
+                    </svg>
+                  </div>
                 </div>
-              </div>
 
-              {/* Bottom YouTube-style Bar */}
-              <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-end bg-gradient-to-t from-black/75 to-transparent px-3 pb-2.5 pt-4 text-[10px] text-white">
-                {video.youtubeUrl ? (
+                {/* Bottom YouTube-style Bar */}
+                <div className="absolute inset-x-0 bottom-0 z-10 flex items-center justify-end bg-gradient-to-t from-black/75 to-transparent px-3 pb-2.5 pt-4 text-[10px] text-white">
                   <a
                     href={video.youtubeUrl}
                     target="_blank"
@@ -147,13 +101,7 @@ export function FreeResourcesSection() {
                     <span>Watch on</span>
                     <span className="font-bold tracking-tight text-white">YouTube</span>
                   </a>
-                ) : (
-                  <div className="flex items-center gap-1.5 rounded bg-black/70 px-2 py-1 text-[10px] font-medium text-white">
-                    <span>Watch on</span>
-                    <span className="font-bold tracking-tight text-white">YouTube</span>
-                  </div>
-                )}
-              </div>
+                </div>
               </div>
             ),
           )}
@@ -162,11 +110,9 @@ export function FreeResourcesSection() {
         {/* Bottom CTA Button */}
         <div className="mt-10 flex justify-center">
           <a
-            href="#resources"
-            onClick={(e) => {
-              e.preventDefault()
-              setPlayingId(VIDEO_RESOURCES[0].id)
-            }}
+            href={CHANNEL_VIDEOS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2.5 border border-gray-800 px-8 py-3.5 text-sm font-medium text-gray-800 transition hover:bg-gray-900 hover:text-white"
           >
             <span>View All Videos</span>

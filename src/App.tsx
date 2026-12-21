@@ -85,7 +85,7 @@ function App() {
           </>
         )}
       </main>
-      <Footer />
+      <Footer onNavigate={handleNavigate} />
       <SendMessageWidget />
     </div>
   )
