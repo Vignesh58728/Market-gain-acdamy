@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { LiveMarketNewsSection } from './LiveMarketNewsSection'
 import {
   FALLBACK_CHANNEL_VIDEOS,
   fetchLatestChannelVideos,
@@ -89,7 +90,10 @@ export function FreeResourcesPage() {
         </div>
       </section>
 
-      {/* 3. Trading Tutorials ( Tamil ) */}
+      {/* 3. Live Sensex, Nifty & Stock Market News */}
+      <LiveMarketNewsSection />
+
+      {/* 4. Trading Tutorials ( Tamil ) */}
       <section id="tutorials-grid" className="bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-center text-3xl font-medium tracking-tight text-gray-900 sm:text-4xl">
@@ -163,7 +167,7 @@ export function FreeResourcesPage() {
         </div>
       </section>
 
-      {/* 4. Blog */}
+      {/* 5. Blog */}
       <section className="bg-gray-50 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">

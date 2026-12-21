@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar'
 import { HeroSection } from './components/HeroSection'
 import { AboutSection } from './components/AboutSection'
 import { FreeResourcesSection } from './components/FreeResourcesSection'
+import { LiveMarketNewsSection } from './components/LiveMarketNewsSection'
 import { CoursesAudienceSection } from './components/CoursesAudienceSection'
 import { MainCoursesSection } from './components/MainCoursesSection'
 import { CourseDetailsBoxesSection } from './components/CourseDetailsBoxesSection'
@@ -72,6 +73,7 @@ function App() {
         ) : (
           <>
             <HeroSection />
+            <LiveMarketNewsSection />
             <FreeResourcesSection />
             <AboutSection />
             <CoursesAudienceSection />
