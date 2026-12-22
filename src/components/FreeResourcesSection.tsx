@@ -30,9 +30,9 @@ export function FreeResourcesSection() {
 
   return (
     <section id="resources" className="relative bg-white py-16 sm:py-24">
-      <div className="mx-auto w-full max-w-[1520px] px-4 sm:px-8 lg:px-12">
+      <div className="w-full">
         {/* Section Heading */}
-        <div className="text-center">
+        <div className="px-4 text-center">
           <h2 className="text-3xl font-medium tracking-tight text-gray-800 sm:text-4xl">
             Our Free Trading Resources
           </h2>
@@ -42,7 +42,7 @@ export function FreeResourcesSection() {
         </div>
 
         {/* 3-Column Video Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3 lg:gap-6">
           {videos.map((video) =>
             playingId === video.id ? (
               <div
@@ -113,10 +113,15 @@ export function FreeResourcesSection() {
             href={CHANNEL_VIDEOS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 border border-gray-800 px-8 py-3.5 text-sm font-medium text-gray-800 transition hover:bg-gray-900 hover:text-white"
+            className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#0f347a] to-[#16a34a] px-8 py-3.5 text-sm font-medium text-white shadow-md transition duration-300 hover:-translate-y-0.5 hover:shadow-lg"
           >
             <span>View All Videos</span>
-            <span aria-hidden="true">→</span>
+            <span
+              aria-hidden="true"
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            >
+              →
+            </span>
           </a>
         </div>
       </div>

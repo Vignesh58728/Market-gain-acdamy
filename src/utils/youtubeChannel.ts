@@ -7,27 +7,15 @@ export interface ChannelVideo {
 
 export const CHANNEL_HANDLE_URL = 'https://www.youtube.com/@dharmasrirajeswaran'
 export const CHANNEL_VIDEOS_URL = 'https://www.youtube.com/@dharmasrirajeswaran/videos'
-const CHANNEL_ID = 'UCib9JQKAI6q-oudWOAq8pGg'
-const FEED_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`
+const VIDEOS_ONLY_PLAYLIST_ID = 'UULFib9JQKAI6q-oudWOAq8pGg'
+const FEED_URL = `https://www.youtube.com/feeds/videos.xml?playlist_id=${VIDEOS_ONLY_PLAYLIST_ID}`
 
 export const FALLBACK_CHANNEL_VIDEOS: ChannelVideo[] = [
-  {
-    id: 'yt-MFQim2iTQ-o',
-    title: 'Companies in the Multi Speciality Hospital Sector! Dharmasri Rajeswaran',
-    youtubeId: 'MFQim2iTQ-o',
-    youtubeUrl: 'https://www.youtube.com/watch?v=MFQim2iTQ-o',
-  },
   {
     id: 'yt-pDBz0B9iO_w',
     title: 'India - US Trade Deal! Swing Traders -க்கு லாபம் தருமா இந்த 6 Sector?',
     youtubeId: 'pDBz0B9iO_w',
     youtubeUrl: 'https://www.youtube.com/watch?v=pDBz0B9iO_w',
-  },
-  {
-    id: 'yt-zvf7spmmiWA',
-    title: 'Listed EV Charging Station Companies! Dharmasri Rajeswaran',
-    youtubeId: 'zvf7spmmiWA',
-    youtubeUrl: 'https://www.youtube.com/watch?v=zvf7spmmiWA',
   },
   {
     id: 'yt-LXqEdhhSEnk',
@@ -36,32 +24,47 @@ export const FALLBACK_CHANNEL_VIDEOS: ChannelVideo[] = [
     youtubeUrl: 'https://www.youtube.com/watch?v=LXqEdhhSEnk',
   },
   {
-    id: 'yt-0svcAac0pvc',
-    title: 'Early Stages of Famous Companies! Dharmasri Rajeswaran',
-    youtubeId: '0svcAac0pvc',
-    youtubeUrl: 'https://www.youtube.com/watch?v=0svcAac0pvc',
+    id: 'yt-Lvd08JX-ICw',
+    title: 'Defence Sector-ல் கவனம் பெரும் Companies! Dharmasri Rajeswaran',
+    youtubeId: 'Lvd08JX-ICw',
+    youtubeUrl: 'https://www.youtube.com/watch?v=Lvd08JX-ICw',
   },
   {
-    id: 'yt-n843oNHzhdk',
-    title: 'Good Performance of Small Cap Companies in 2026! Dharmasri Rajeswaran',
-    youtubeId: 'n843oNHzhdk',
-    youtubeUrl: 'https://www.youtube.com/watch?v=n843oNHzhdk',
+    id: 'yt-voAzvhY0NH0',
+    title: "Bosch's Big Stock Split! What Investors need to know? Dharmasri Rajeswaran",
+    youtubeId: 'voAzvhY0NH0',
+    youtubeUrl: 'https://www.youtube.com/watch?v=voAzvhY0NH0',
+  },
+  {
+    id: 'yt-dyfhD7JAp1o',
+    title: 'Retail Investors அதிகம் முதலீடு செய்த 10 IPO நிறுவனங்கள்! Dharmasri Rajeswaran',
+    youtubeId: 'dyfhD7JAp1o',
+    youtubeUrl: 'https://www.youtube.com/watch?v=dyfhD7JAp1o',
+  },
+  {
+    id: 'yt-U14K_ldH7OQ',
+    title: 'Pharma துறையில் வளர்ந்து வரும் CDMO நிறுவனங்கள்! Dharmasri Rajeswaran',
+    youtubeId: 'U14K_ldH7OQ',
+    youtubeUrl: 'https://www.youtube.com/watch?v=U14K_ldH7OQ',
   },
 ]
 
 function parseYouTubeFeedXml(xml: string, limit: number): ChannelVideo[] {
   const matches = [
     ...xml.matchAll(
-      /<entry>[\s\S]*?<yt:videoId>([^<]+)<\/yt:videoId>[\s\S]*?<title>([^<]+)<\/title>[\s\S]*?<\/entry>/g,
+      /<entry>[\s\S]*?<yt:videoId>([^<]+)<\/yt:videoId>[\s\S]*?<title>([^<]+)<\/title>[\s\S]*?<link[^>]*href="([^"]+)"[\s\S]*?<\/entry>/g,
     ),
   ]
 
-  return matches.slice(0, limit).map((m) => ({
-    id: `yt-${m[1]}`,
-    title: m[2],
-    youtubeId: m[1],
-    youtubeUrl: `https://www.youtube.com/watch?v=${m[1]}`,
-  }))
+  return matches
+    .filter((m) => !m[3].includes('/shorts/'))
+    .slice(0, limit)
+    .map((m) => ({
+      id: `yt-${m[1]}`,
+      title: m[2],
+      youtubeId: m[1],
+      youtubeUrl: `https://www.youtube.com/watch?v=${m[1]}`,
+    }))
 }
 
 export async function fetchLatestChannelVideos(

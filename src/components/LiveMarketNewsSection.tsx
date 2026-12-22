@@ -152,9 +152,9 @@ export function LiveMarketNewsSection() {
 
   return (
     <section id="market-news" className="bg-white py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full">
         {/* Section Heading */}
-        <div className="text-center">
+        <div className="px-4 text-center">
           <h2 className="text-3xl font-medium tracking-tight text-gray-900 sm:text-4xl">
             Live Sensex, Nifty &amp; Stock Market News
           </h2>
@@ -228,8 +228,7 @@ export function LiveMarketNewsSection() {
         </div>
 
         {/* Real Market News Cards With Images (50+ Daily Updates) */}
-        <div className="mt-10 max-h-[820px] overflow-y-auto pr-1">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {news.map((item) => (
             <a
               key={item.id}
@@ -272,7 +271,6 @@ export function LiveMarketNewsSection() {
               </div>
             </a>
           ))}
-          </div>
         </div>
       </div>
     </section>

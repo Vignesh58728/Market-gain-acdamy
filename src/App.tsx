@@ -5,9 +5,7 @@ import { HeroSection } from './components/HeroSection'
 import { AboutSection } from './components/AboutSection'
 import { FreeResourcesSection } from './components/FreeResourcesSection'
 import { LiveMarketNewsSection } from './components/LiveMarketNewsSection'
-import { CoursesAudienceSection } from './components/CoursesAudienceSection'
 import { MainCoursesSection } from './components/MainCoursesSection'
-import { CourseDetailsBoxesSection } from './components/CourseDetailsBoxesSection'
 import { GetStartedBanner } from './components/GetStartedBanner'
 import { TestimonialsSection } from './components/TestimonialsSection'
 import { EmiBannerSection } from './components/EmiBannerSection'
@@ -18,6 +16,7 @@ import { AboutPage } from './components/AboutPage'
 import { CoursesPage } from './components/CoursesPage'
 import { CourseDetailPage } from './components/CourseDetailPage'
 import { FreeResourcesPage } from './components/FreeResourcesPage'
+import { MarketViewPage } from './components/MarketViewPage'
 import { EbookPage } from './components/EbookPage'
 import { TradingFloorPage } from './components/TradingFloorPage'
 import { GalleryPage } from './components/GalleryPage'
@@ -34,6 +33,7 @@ type PageKey =
   | 'options-mastery'
   | 'live-mentorship'
   | 'resources'
+  | 'market'
   | 'ebook'
   | 'trading-floor'
   | 'gallery'
@@ -64,6 +64,8 @@ function App() {
           <CourseDetailPage key={activePage} courseSlug={activePage} />
         ) : activePage === 'resources' ? (
           <FreeResourcesPage />
+        ) : activePage === 'market' ? (
+          <MarketViewPage />
         ) : activePage === 'ebook' ? (
           <EbookPage />
         ) : activePage === 'trading-floor' ? (
@@ -80,9 +82,7 @@ function App() {
             <LiveMarketNewsSection />
             <FreeResourcesSection />
             <AboutSection onViewMore={() => handleNavigate('about')} />
-            <CoursesAudienceSection />
             <MainCoursesSection />
-            <CourseDetailsBoxesSection />
             <GetStartedBanner />
             <TestimonialsSection />
             <EmiBannerSection />

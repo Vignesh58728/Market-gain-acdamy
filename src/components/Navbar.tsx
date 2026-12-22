@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { label: 'About Us', href: '#about', page: 'about' as const },
   { label: 'Courses', href: '#courses', page: 'courses' as const, hasDropdown: true },
   { label: 'Free Trading Resources', href: '#resources', page: 'resources' as const },
+  { label: 'Sensex & Nifty', href: '#market', page: 'market' as const },
   { label: 'Ebook', href: '#ebook', page: 'ebook' as const },
   { label: 'Trading floor', href: '#trading-floor', page: 'trading-floor' as const },
   { label: 'Gallery', href: '#gallery', page: 'gallery' as const },
@@ -28,6 +29,7 @@ type PageKey =
   | 'options-mastery'
   | 'live-mentorship'
   | 'resources'
+  | 'market'
   | 'ebook'
   | 'trading-floor'
   | 'gallery'
@@ -45,7 +47,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-30 border-b border-gray-100 bg-white shadow-xs">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <a
           href="#home"
@@ -55,12 +57,12 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
           <img
             src={logo}
             alt="Market Gain Academy"
-            className="h-16 w-auto object-contain sm:h-20"
+            className="h-14 w-auto object-contain sm:h-16"
           />
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-6 lg:flex">
+        <nav className="hidden items-center gap-4 lg:flex xl:gap-6">
           {NAV_LINKS.map((item) =>
             item.hasDropdown ? (
               <div
@@ -75,7 +77,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                     onNavigate('courses')
                     setCoursesOpen((prev) => !prev)
                   }}
-                  className={`flex items-center gap-1 text-[15px] font-medium transition-colors hover:text-[#16a34a] ${
+                  className={`flex items-center gap-1 whitespace-nowrap text-sm font-medium transition-colors hover:text-[#16a34a] xl:text-[15px] ${
                     activePage === 'courses' ||
                     activePage === 'beginner-stock' ||
                     activePage === 'price-action' ||
@@ -134,7 +136,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
                     onNavigate('home')
                   }
                 }}
-                className={`text-[15px] font-medium transition-colors hover:text-[#16a34a] ${
+                className={`whitespace-nowrap text-sm font-medium transition-colors hover:text-[#16a34a] xl:text-[15px] ${
                   item.page === activePage ? 'text-[#16a34a]' : 'text-gray-800'
                 }`}
               >
@@ -149,7 +151,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
               e.preventDefault()
               onNavigate('contact')
             }}
-            className={`ml-2 rounded-xs border border-[#0f347a] px-6 py-2.5 text-[15px] font-semibold transition-colors ${
+            className={`ml-1 shrink-0 whitespace-nowrap rounded-xs border border-[#0f347a] px-5 py-2 text-sm font-semibold transition-colors xl:text-[15px] ${
               activePage === 'contact'
                 ? 'bg-[#0f347a] text-white'
                 : 'text-[#0f347a] hover:bg-[#0f347a] hover:text-white'

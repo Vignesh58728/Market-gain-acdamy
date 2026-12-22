@@ -25,6 +25,29 @@ export interface LiveIndexQuote {
   sparkline: number[]
 }
 
+export type ChartRange = '1D' | '5D' | '1M' | '6M' | '1Y'
+
+export interface ChartPoint {
+  time: string
+  price: number
+}
+
+export interface IndexChartDetails {
+  key: LiveIndexQuote['key']
+  badge: string
+  name: string
+  exchange: string
+  price: number
+  prevClose: number
+  open: number
+  high: number
+  low: number
+  change: number
+  changePercent: number
+  time: string
+  points: ChartPoint[]
+}
+
 interface Rss2JsonItem {
   guid?: string
   title?: string
@@ -246,6 +269,124 @@ async function fetchSingleIndex(
 export async function fetchLiveIndices(): Promise<LiveIndexQuote[]> {
   const results = await Promise.all(INDEX_CONFIG.map(fetchSingleIndex))
   return results.map((res, idx) => res ?? FALLBACK_INDICES[idx])
+}
+
+const RANGE_MAP: Record<ChartRange, { interval: string; range: string }> = {
+  '1D': { interval: '5m', range: '1d' },
+  '5D': { interval: '15m', range: '5d' },
+  '1M': { interval: '1d', range: '1mo' },
+  '6M': { interval: '1d', range: '6mo' },
+  '1Y': { interval: '1wk', range: '1y' },
+}
+
+export async function fetchIndexChartDetails(
+  key: LiveIndexQuote['key'],
+  range: ChartRange,
+): Promise<IndexChartDetails> {
+  const cfg = INDEX_CONFIG.find((c) => c.key === key) ?? INDEX_CONFIG[0]
+  const fallback = FALLBACK_INDICES.find((f) => f.key === key) ?? FALLBACK_INDICES[0]
+  const { interval, range: yRange } = RANGE_MAP[range]
+  const ts = Date.now()
+  const yahooUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(cfg.symbol)}?interval=${interval}&range=${yRange}&_=${ts}`
+
+  const proxyUrls = [
+    `https://api.allorigins.win/raw?url=${encodeURIComponent(yahooUrl)}&_=${ts}`,
+    `https://corsproxy.io/?${encodeURIComponent(yahooUrl)}`,
+  ]
+
+  for (const url of proxyUrls) {
+    const controller = new AbortController()
+    const timeout = window.setTimeout(() => controller.abort(), 8000)
+    try {
+      const res = await fetch(url, {
+        signal: controller.signal,
+        cache: 'no-store',
+      })
+      if (!res.ok) continue
+      const data = await res.json()
+      const result = data?.chart?.result?.[0]
+      const meta = result?.meta
+      if (!meta?.regularMarketPrice || !meta?.chartPreviousClose) continue
+
+      const timestamps: number[] = result?.timestamp ?? []
+      const closes: (number | null)[] =
+        result?.indicators?.quote?.[0]?.close ?? []
+
+      const points: ChartPoint[] = []
+      for (let i = 0; i < timestamps.length; i += 1) {
+        const val = closes[i]
+        if (typeof val !== 'number' || Number.isNaN(val)) continue
+        const d = new Date(timestamps[i] * 1000)
+        const label =
+          range === '1D'
+            ? d.toLocaleTimeString('en-IN', {
+                hour: '2-digit',
+                minute: '2-digit',
+              })
+            : d.toLocaleDateString('en-IN', {
+                day: '2-digit',
+                month: 'short',
+              })
+        points.push({ time: label, price: val })
+      }
+
+      const price = Number(meta.regularMarketPrice)
+      const prevClose = Number(meta.chartPreviousClose)
+      const change = price - prevClose
+      const changePercent = (change / prevClose) * 100
+      const prices = points.map((p) => p.price)
+
+      return {
+        key: cfg.key,
+        badge: cfg.badge,
+        name: cfg.name,
+        exchange: cfg.exchange,
+        price,
+        prevClose,
+        open: points[0]?.price ?? prevClose,
+        high: prices.length ? Math.max(...prices) : price,
+        low: prices.length ? Math.min(...prices) : price,
+        change,
+        changePercent,
+        time: meta.regularMarketTime
+          ? new Date(meta.regularMarketTime * 1000).toLocaleTimeString('en-IN', {
+              hour: '2-digit',
+              minute: '2-digit',
+            })
+          : 'Live',
+        points:
+          points.length > 1
+            ? points
+            : [
+                { time: 'Open', price: prevClose },
+                { time: 'Live', price },
+              ],
+      }
+    } catch {
+      // Try next proxy
+    } finally {
+      window.clearTimeout(timeout)
+    }
+  }
+
+  return {
+    key: fallback.key,
+    badge: fallback.badge,
+    name: fallback.name,
+    exchange: fallback.exchange,
+    price: fallback.price,
+    prevClose: fallback.prevClose,
+    open: fallback.prevClose,
+    high: Math.max(fallback.prevClose, fallback.price),
+    low: Math.min(fallback.prevClose, fallback.price),
+    change: fallback.change,
+    changePercent: fallback.changePercent,
+    time: fallback.time,
+    points: [
+      { time: 'Open', price: fallback.prevClose },
+      { time: 'Live', price: fallback.price },
+    ],
+  }
 }
 
 async function fetchFeed(

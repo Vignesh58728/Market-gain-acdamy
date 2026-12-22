@@ -101,27 +101,30 @@ export function AboutPage() {
               </h2>
             </div>
 
-            <p className="text-sm leading-relaxed text-gray-500 sm:text-[15px]">
+            <p className="text-sm font-medium leading-relaxed text-gray-500 sm:text-[15px]">
+              Welcome to{' '}
               <strong className="font-semibold text-gray-700">
                 Market Gain Academy
               </strong>{' '}
-              is dedicated to helping learners build a strong foundation in
-              stock market investing and trading. Through structured training
-              programs and practical market insights, we guide students step by
-              step from core concepts to confident execution.
+              — more than just a name, it&apos;s a promise of excellence in
+              online trading and education. Market Gain Academy was created to
+              empower traders and investors with knowledge, tools, and reliable
+              service.
             </p>
 
-            <p className="text-sm leading-relaxed text-gray-500 sm:text-[15px]">
-              At our core is the belief that a better financial future is
-              possible for anyone willing to learn. We focus on educating,
-              coaching, and mentoring learners on practical real-world trading
-              strategies and disciplined risk management.
+            <p className="text-sm font-medium leading-relaxed text-gray-500 sm:text-[15px]">
+              With a strong focus on online trading and education, Market Gain
+              Academy is committed to guiding individuals at every step of their
+              financial journey—equipping them with the skills and confidence to
+              make informed investment decisions in today&apos;s dynamic market.
             </p>
 
-            <p className="text-sm leading-relaxed text-gray-500 sm:text-[15px]">
-              Market Gain Academy offers an extensive range of trading courses,
-              ongoing support, coaching, and hands-on sessions designed for
-              beginners, investors, and aspiring full-time traders.
+            <p className="text-sm font-medium leading-relaxed text-gray-500 sm:text-[15px]">
+              Market Gain Academy brings 10+ years of trusted experience,
+              covering everything from novice education to advanced trading
+              strategies—backed by professional research, seamless technology,
+              and personalized service. Let us be your partner in navigating the
+              markets.
             </p>
           </div>
         </div>

@@ -7,6 +7,7 @@ type PageKey =
   | 'options-mastery'
   | 'live-mentorship'
   | 'resources'
+  | 'market'
   | 'ebook'
   | 'trading-floor'
   | 'gallery'
@@ -119,6 +120,15 @@ export function Footer({ onNavigate }: FooterProps) {
                   className="transition-colors hover:text-[#22c55e]"
                 >
                   Free Trading Resources
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => go('market')}
+                  className="transition-colors hover:text-[#22c55e]"
+                >
+                  Sensex &amp; Nifty Live
                 </button>
               </li>
               <li>
