@@ -14,27 +14,19 @@ function ExchangeBadge({ badge }: { badge: string }) {
   if (badge === 'BSE') {
     return (
       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#1877b9] shadow-xs">
-        <svg viewBox="0 0 64 32" className="h-5 w-9" fill="none">
-          <path
-            d="M7 9h10c2.2 0 3.8 1.3 3.8 3.2 0 1.5-.9 2.6-2.3 3 1.7.4 2.7 1.7 2.7 3.5 0 2.3-1.8 3.8-4.5 3.8H7m0-7h9.5"
-            stroke="#FFFFFF"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M36 9.5c-1.1-.6-2.7-.9-4.3-.9-3 0-4.9 1.4-4.9 3.6 0 2.1 1.6 3.1 4.6 3.7 2.6.5 3.7 1.1 3.7 2.4 0 1.5-1.5 2.4-3.8 2.4-1.9 0-3.6-.5-4.9-1.2"
-            stroke="#FFFFFF"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-          />
-          <path
-            d="M55 9.2H43.5v13.6H55M43.5 16h9.5"
-            stroke="#FFFFFF"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+        <svg viewBox="0 0 64 32" className="h-6 w-10" fill="none">
+          <text
+            x="32"
+            y="22"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontSize="16"
+            fontWeight="800"
+            fontFamily="'Outfit', 'DM Sans', sans-serif"
+            letterSpacing="1.2"
+          >
+            BSE
+          </text>
         </svg>
       </div>
     )
@@ -97,37 +89,40 @@ export function MarketViewPage() {
   }, [loadSummary, loadChart])
 
   const points = chartData?.points ?? []
-  const prices = points.map((p) => p.price)
-  const minPrice = prices.length ? Math.min(...prices) : 0
-  const maxPrice = prices.length ? Math.max(...prices) : 1
+  const lows = points.map((p) => p.low)
+  const highs = points.map((p) => p.high)
+  const minPrice = lows.length ? Math.min(...lows) : 0
+  const maxPrice = highs.length ? Math.max(...highs) : 1
   const priceRange = maxPrice - minPrice || 1
 
   const svgWidth = 900
   const svgHeight = 340
   const padX = 16
   const padY = 24
+  const priceToY = (val: number) =>
+    svgHeight - padY - ((val - minPrice) / priceRange) * (svgHeight - padY * 2)
 
   const coords = points.map((pt, i) => {
     const x =
       padX + (i / Math.max(points.length - 1, 1)) * (svgWidth - padX * 2)
-    const y =
-      svgHeight -
-      padY -
-      ((pt.price - minPrice) / priceRange) * (svgHeight - padY * 2)
-    return { x, y, ...pt }
+    return {
+      x,
+      y: priceToY(pt.close),
+      yOpen: priceToY(pt.open),
+      yHigh: priceToY(pt.high),
+      yLow: priceToY(pt.low),
+      yClose: priceToY(pt.close),
+      bullish: pt.close >= pt.open,
+      ...pt,
+    }
   })
 
-  const linePath = coords
-    .map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`)
-    .join(' ')
-
-  const areaPath =
-    coords.length > 0
-      ? `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${svgHeight - padY} L ${coords[0].x.toFixed(1)} ${svgHeight - padY} Z`
-      : ''
+  const candleWidth = Math.min(
+    12,
+    Math.max(3, ((svgWidth - padX * 2) / Math.max(coords.length, 1)) * 0.62),
+  )
 
   const isPositive = (chartData?.change ?? 0) >= 0
-  const strokeColor = isPositive ? '#16a34a' : '#dc2626'
   const hoveredPoint =
     hoverIdx !== null && coords[hoverIdx] ? coords[hoverIdx] : null
 
@@ -236,7 +231,7 @@ export function MarketViewPage() {
               </div>
 
               {/* Timeframe Switcher */}
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 {RANGES.map((r) => (
                   <button
                     key={r}
@@ -254,91 +249,91 @@ export function MarketViewPage() {
               </div>
             </div>
 
-            {/* Interactive SVG Area Chart */}
+            {/* Interactive OHLC Candlestick Chart */}
             <div className="mt-6 w-full overflow-hidden">
-              <svg
-                viewBox={`0 0 ${svgWidth} ${svgHeight}`}
-                className="h-72 w-full sm:h-96"
-                onMouseLeave={() => setHoverIdx(null)}
-                onMouseMove={(e) => {
-                  if (!coords.length) return
-                  const rect = e.currentTarget.getBoundingClientRect()
-                  const relX =
-                    ((e.clientX - rect.left) / rect.width) * svgWidth
-                  let nearest = 0
-                  let minDist = Infinity
-                  for (let i = 0; i < coords.length; i += 1) {
-                    const d = Math.abs(coords[i].x - relX)
-                    if (d < minDist) {
-                      minDist = d
-                      nearest = i
+                <svg
+                  viewBox={`0 0 ${svgWidth} ${svgHeight}`}
+                  className="h-72 w-full sm:h-96"
+                  onMouseLeave={() => setHoverIdx(null)}
+                  onMouseMove={(e) => {
+                    if (!coords.length) return
+                    const rect = e.currentTarget.getBoundingClientRect()
+                    const relX =
+                      ((e.clientX - rect.left) / rect.width) * svgWidth
+                    let nearest = 0
+                    let minDist = Infinity
+                    for (let i = 0; i < coords.length; i += 1) {
+                      const d = Math.abs(coords[i].x - relX)
+                      if (d < minDist) {
+                        minDist = d
+                        nearest = i
+                      }
                     }
-                  }
-                  setHoverIdx(nearest)
-                }}
-              >
-                <defs>
-                  <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop
-                      offset="0%"
-                      stopColor={strokeColor}
-                      stopOpacity="0.24"
-                    />
-                    <stop
-                      offset="100%"
-                      stopColor={strokeColor}
-                      stopOpacity="0.01"
-                    />
-                  </linearGradient>
-                </defs>
-
-                {/* Horizontal Grid Lines */}
-                {[0.2, 0.4, 0.6, 0.8].map((frac) => (
-                  <line
-                    key={frac}
-                    x1={padX}
-                    y1={padY + frac * (svgHeight - padY * 2)}
-                    x2={svgWidth - padX}
-                    y2={padY + frac * (svgHeight - padY * 2)}
-                    stroke="#e5e7eb"
-                    strokeDasharray="4 4"
-                  />
-                ))}
-
-                {areaPath && <path d={areaPath} fill="url(#chartFill)" />}
-                {linePath && (
-                  <path
-                    d={linePath}
-                    fill="none"
-                    stroke={strokeColor}
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                )}
-
-                {hoveredPoint && (
-                  <>
+                    setHoverIdx(nearest)
+                  }}
+                >
+                  {/* Horizontal Grid Lines */}
+                  {[0.2, 0.4, 0.6, 0.8].map((frac) => (
                     <line
-                      x1={hoveredPoint.x}
-                      y1={padY}
-                      x2={hoveredPoint.x}
-                      y2={svgHeight - padY}
-                      stroke="#94a3b8"
+                      key={frac}
+                      x1={padX}
+                      y1={padY + frac * (svgHeight - padY * 2)}
+                      x2={svgWidth - padX}
+                      y2={padY + frac * (svgHeight - padY * 2)}
+                      stroke="#e5e7eb"
                       strokeDasharray="4 4"
                     />
-                    <circle
-                      cx={hoveredPoint.x}
-                      cy={hoveredPoint.y}
-                      r="6"
-                      fill={strokeColor}
-                      stroke="#ffffff"
-                      strokeWidth="2"
-                    />
-                  </>
-                )}
-              </svg>
-            </div>
+                  ))}
+
+                  {/* OHLC Candlesticks */}
+                  {coords.map((c, idx) => {
+                    const color = c.bullish ? '#16a34a' : '#dc2626'
+                    const bodyTop = Math.min(c.yOpen, c.yClose)
+                    const bodyHeight = Math.max(Math.abs(c.yClose - c.yOpen), 2)
+                    return (
+                      <g key={`${c.time}-${idx}`}>
+                        <line
+                          x1={c.x}
+                          y1={c.yHigh}
+                          x2={c.x}
+                          y2={c.yLow}
+                          stroke={color}
+                          strokeWidth="1.4"
+                        />
+                        <rect
+                          x={c.x - candleWidth / 2}
+                          y={bodyTop}
+                          width={candleWidth}
+                          height={bodyHeight}
+                          rx="1"
+                          fill={color}
+                        />
+                      </g>
+                    )
+                  })}
+
+                  {hoveredPoint && (
+                    <>
+                      <line
+                        x1={hoveredPoint.x}
+                        y1={padY}
+                        x2={hoveredPoint.x}
+                        y2={svgHeight - padY}
+                        stroke="#94a3b8"
+                        strokeDasharray="4 4"
+                      />
+                      <circle
+                        cx={hoveredPoint.x}
+                        cy={hoveredPoint.y}
+                        r="5"
+                        fill={hoveredPoint.bullish ? '#16a34a' : '#dc2626'}
+                        stroke="#ffffff"
+                        strokeWidth="2"
+                      />
+                    </>
+                  )}
+                </svg>
+              </div>
 
             {/* Key Market Stats */}
             <div className="mt-6 grid grid-cols-2 gap-4 border-t border-gray-100 pt-6 sm:grid-cols-4">

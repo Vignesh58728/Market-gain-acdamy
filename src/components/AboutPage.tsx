@@ -73,8 +73,8 @@ export function AboutPage() {
       {/* 2. About Market Gain Academy (No Person Photo / Details) */}
       <section className="bg-white py-16 sm:py-24">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
-          {/* Market Gain Academy 10+ Years Badge Box */}
-          <div className="flex min-h-[380px] w-full flex-col items-center justify-center rounded-md border border-slate-200 bg-white p-10 text-center shadow-lg sm:min-h-[460px]">
+          {/* Market Gain Academy 10+ Years Badge */}
+          <div className="flex w-full flex-col items-center justify-center py-4 text-center">
             <img
               src={aboutLogo}
               alt="Market Gain Academy"

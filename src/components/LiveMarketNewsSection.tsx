@@ -16,28 +16,19 @@ function ExchangeLogo({ badge }: { badge: string }) {
         className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#1877b9] shadow-xs"
         aria-label="BSE Logo"
       >
-        <svg viewBox="0 0 64 32" className="h-6 w-11" fill="none">
-          {/* Stylized BSE (3SE) Official Wordmark */}
-          <path
-            d="M7 9h10c2.2 0 3.8 1.3 3.8 3.2 0 1.5-.9 2.6-2.3 3 1.7.4 2.7 1.7 2.7 3.5 0 2.3-1.8 3.8-4.5 3.8H7m0-7h9.5"
-            stroke="#FFFFFF"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M36 9.5c-1.1-.6-2.7-.9-4.3-.9-3 0-4.9 1.4-4.9 3.6 0 2.1 1.6 3.1 4.6 3.7 2.6.5 3.7 1.1 3.7 2.4 0 1.5-1.5 2.4-3.8 2.4-1.9 0-3.6-.5-4.9-1.2"
-            stroke="#FFFFFF"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-          />
-          <path
-            d="M55 9.2H43.5v13.6H55M43.5 16h9.5"
-            stroke="#FFFFFF"
-            strokeWidth="2.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+        <svg viewBox="0 0 64 32" className="h-7 w-12" fill="none">
+          <text
+            x="32"
+            y="22"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontSize="16"
+            fontWeight="800"
+            fontFamily="'Outfit', 'DM Sans', sans-serif"
+            letterSpacing="1.2"
+          >
+            BSE
+          </text>
         </svg>
       </div>
     )
@@ -77,7 +68,6 @@ function ExchangeLogo({ badge }: { badge: string }) {
 
 function IndexSparkline({
   values,
-  isPositive,
 }: {
   values: number[]
   isPositive: boolean
@@ -88,13 +78,23 @@ function IndexSparkline({
   const max = Math.max(...values)
   const range = max - min || 1
 
-  const points = values
-    .map((val, idx) => {
-      const x = (idx / Math.max(values.length - 1, 1)) * width
-      const y = height - ((val - min) / range) * (height - 6) - 3
-      return `${x.toFixed(1)},${y.toFixed(1)}`
-    })
-    .join(' ')
+  const toY = (v: number) =>
+    height - ((v - min) / range) * (height - 8) - 4
+
+  // Group values into mini OHLC candlesticks (up to 12 candles)
+  const step = Math.max(1, Math.floor(values.length / 12))
+  const candles: { x: number; open: number; close: number; high: number; low: number }[] = []
+  for (let i = 0; i < values.length; i += step) {
+    const slice = values.slice(i, i + step)
+    const open = i > 0 ? values[i - 1] : slice[0]
+    const close = slice[slice.length - 1]
+    const high = Math.max(open, ...slice)
+    const low = Math.min(open, ...slice)
+    candles.push({ x: 0, open, close, high, low })
+  }
+
+  const slotWidth = width / Math.max(candles.length, 1)
+  const candleWidth = Math.max(3, Math.min(6, slotWidth * 0.58))
 
   return (
     <svg
@@ -104,14 +104,37 @@ function IndexSparkline({
       className="shrink-0"
       aria-hidden="true"
     >
-      <polyline
-        fill="none"
-        stroke={isPositive ? '#16a34a' : '#dc2626'}
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        points={points}
-      />
+      {candles.map((c, idx) => {
+        const cx = idx * slotWidth + slotWidth / 2
+        const bullish = c.close >= c.open
+        const color = bullish ? '#16a34a' : '#dc2626'
+        const yOpen = toY(c.open)
+        const yClose = toY(c.close)
+        const yHigh = toY(c.high)
+        const yLow = toY(c.low)
+        const bodyTop = Math.min(yOpen, yClose)
+        const bodyHeight = Math.max(Math.abs(yClose - yOpen), 2)
+        return (
+          <g key={idx}>
+            <line
+              x1={cx}
+              y1={yHigh}
+              x2={cx}
+              y2={yLow}
+              stroke={color}
+              strokeWidth="1.2"
+            />
+            <rect
+              x={cx - candleWidth / 2}
+              y={bodyTop}
+              width={candleWidth}
+              height={bodyHeight}
+              rx="0.75"
+              fill={color}
+            />
+          </g>
+        )
+      })}
     </svg>
   )
 }

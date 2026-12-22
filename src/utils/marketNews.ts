@@ -30,6 +30,10 @@ export type ChartRange = '1D' | '5D' | '1M' | '6M' | '1Y'
 export interface ChartPoint {
   time: string
   price: number
+  open: number
+  high: number
+  low: number
+  close: number
 }
 
 export interface IndexChartDetails {
@@ -309,13 +313,28 @@ export async function fetchIndexChartDetails(
       if (!meta?.regularMarketPrice || !meta?.chartPreviousClose) continue
 
       const timestamps: number[] = result?.timestamp ?? []
-      const closes: (number | null)[] =
-        result?.indicators?.quote?.[0]?.close ?? []
+      const quote = result?.indicators?.quote?.[0] ?? {}
+      const opens: (number | null)[] = quote.open ?? []
+      const highs: (number | null)[] = quote.high ?? []
+      const lows: (number | null)[] = quote.low ?? []
+      const closes: (number | null)[] = quote.close ?? []
 
       const points: ChartPoint[] = []
       for (let i = 0; i < timestamps.length; i += 1) {
-        const val = closes[i]
-        if (typeof val !== 'number' || Number.isNaN(val)) continue
+        const closeVal = closes[i]
+        if (typeof closeVal !== 'number' || Number.isNaN(closeVal)) continue
+        const openVal =
+          typeof opens[i] === 'number' && !Number.isNaN(opens[i])
+            ? (opens[i] as number)
+            : closeVal
+        const highVal =
+          typeof highs[i] === 'number' && !Number.isNaN(highs[i])
+            ? (highs[i] as number)
+            : Math.max(openVal, closeVal)
+        const lowVal =
+          typeof lows[i] === 'number' && !Number.isNaN(lows[i])
+            ? (lows[i] as number)
+            : Math.min(openVal, closeVal)
         const d = new Date(timestamps[i] * 1000)
         const label =
           range === '1D'
@@ -327,7 +346,14 @@ export async function fetchIndexChartDetails(
                 day: '2-digit',
                 month: 'short',
               })
-        points.push({ time: label, price: val })
+        points.push({
+          time: label,
+          price: closeVal,
+          open: openVal,
+          high: highVal,
+          low: lowVal,
+          close: closeVal,
+        })
       }
 
       const price = Number(meta.regularMarketPrice)
@@ -358,8 +384,22 @@ export async function fetchIndexChartDetails(
           points.length > 1
             ? points
             : [
-                { time: 'Open', price: prevClose },
-                { time: 'Live', price },
+                {
+                  time: 'Open',
+                  price: prevClose,
+                  open: prevClose,
+                  high: Math.max(prevClose, price),
+                  low: Math.min(prevClose, price),
+                  close: prevClose,
+                },
+                {
+                  time: 'Live',
+                  price,
+                  open: prevClose,
+                  high: Math.max(prevClose, price),
+                  low: Math.min(prevClose, price),
+                  close: price,
+                },
               ],
       }
     } catch {
@@ -383,8 +423,22 @@ export async function fetchIndexChartDetails(
     changePercent: fallback.changePercent,
     time: fallback.time,
     points: [
-      { time: 'Open', price: fallback.prevClose },
-      { time: 'Live', price: fallback.price },
+      {
+        time: 'Open',
+        price: fallback.prevClose,
+        open: fallback.prevClose,
+        high: Math.max(fallback.prevClose, fallback.price),
+        low: Math.min(fallback.prevClose, fallback.price),
+        close: fallback.prevClose,
+      },
+      {
+        time: 'Live',
+        price: fallback.price,
+        open: fallback.prevClose,
+        high: Math.max(fallback.prevClose, fallback.price),
+        low: Math.min(fallback.prevClose, fallback.price),
+        close: fallback.price,
+      },
     ],
   }
 }
