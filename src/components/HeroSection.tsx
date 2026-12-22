@@ -11,6 +11,7 @@ interface Slide {
   subtitle: string
   ctaLabel: string
   image: string
+  video: string
 }
 
 const SLIDES: Slide[] = [
@@ -23,6 +24,7 @@ const SLIDES: Slide[] = [
       'Join Millions of People Earning Additional Income with the Help of\nOur Courses',
     ctaLabel: 'View All Courses',
     image: hero1,
+    video: '/videos/hero-1.mp4',
   },
   {
     eyebrow: 'MASTER THE MARKETS WITH CONFIDENCE,',
@@ -33,6 +35,7 @@ const SLIDES: Slide[] = [
       'Hands-on live trading floor mentorship designed for beginners and\nactive traders',
     ctaLabel: 'Explore Mentorship',
     image: hero2,
+    video: '/videos/hero-2.mp4',
   },
   {
     eyebrow: 'BUILD YOUR FINANCIAL INDEPENDENCE,',
@@ -43,6 +46,7 @@ const SLIDES: Slide[] = [
       'Structured price action, options, and portfolio training from\nindustry practitioners',
     ctaLabel: 'Get Free Resources',
     image: hero3,
+    video: '/videos/hero-3.mp4',
   },
 ]
 
@@ -64,12 +68,17 @@ export function HeroSection() {
       id="home"
       className="relative flex min-h-[calc(100vh-110px)] items-center justify-center overflow-hidden bg-[#0a1324] text-white"
     >
-      {/* Slide Background Image + Dark Navy Overlay */}
+      {/* Slide Background Video + Dark Navy Overlay */}
       <div className="pointer-events-none absolute inset-0">
-        <img
-          src={slide.image}
-          alt=""
-          className="h-full w-full object-cover opacity-55 transition-opacity duration-500"
+        <video
+          key={slide.video}
+          src={slide.video}
+          poster={slide.image}
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="h-full w-full object-cover opacity-55"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#060c18]/65 via-[#0a152a]/70 to-[#050a14]/85" />
       </div>
