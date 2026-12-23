@@ -10,6 +10,7 @@ interface Slide {
   suffix: string
   subtitle: string
   ctaLabel: string
+  ctaTarget: 'courses' | 'live-mentorship' | 'resources'
   image: string
   video: string
 }
@@ -23,6 +24,7 @@ const SLIDES: Slide[] = [
     subtitle:
       'Join Millions of People Earning Additional Income with the Help of\nOur Courses',
     ctaLabel: 'View All Courses',
+    ctaTarget: 'courses',
     image: hero1,
     video: '/videos/hero-1.mp4',
   },
@@ -34,6 +36,7 @@ const SLIDES: Slide[] = [
     subtitle:
       'Hands-on live trading floor mentorship designed for beginners and\nactive traders',
     ctaLabel: 'Explore Mentorship',
+    ctaTarget: 'live-mentorship',
     image: hero2,
     video: '/videos/hero-2.mp4',
   },
@@ -45,12 +48,17 @@ const SLIDES: Slide[] = [
     subtitle:
       'Structured price action, options, and portfolio training from\nindustry practitioners',
     ctaLabel: 'Get Free Resources',
+    ctaTarget: 'resources',
     image: hero3,
     video: '/videos/hero-3.mp4',
   },
 ]
 
-export function HeroSection() {
+export function HeroSection({
+  onNavigate,
+}: {
+  onNavigate?: (page: 'courses' | 'live-mentorship' | 'resources') => void
+}) {
   const [activeIndex, setActiveIndex] = useState(0)
 
   const handlePrev = () => {
@@ -120,6 +128,12 @@ export function HeroSection() {
         <div className="mt-9">
           <a
             href="#main-courses"
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault()
+                onNavigate(slide.ctaTarget)
+              }
+            }}
             className="inline-block rounded-xs bg-[#16a34a] px-8 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-[#15803d]"
           >
             {slide.ctaLabel}

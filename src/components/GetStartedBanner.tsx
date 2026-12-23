@@ -1,4 +1,4 @@
-export function GetStartedBanner() {
+export function GetStartedBanner({ onGetStarted }: { onGetStarted?: () => void }) {
   return (
     <section
       id="contact"
@@ -53,7 +53,13 @@ export function GetStartedBanner() {
 
         <div className="mt-8">
           <a
-            href="#courses"
+            href="#main-courses"
+            onClick={(e) => {
+              if (onGetStarted) {
+                e.preventDefault()
+                onGetStarted()
+              }
+            }}
             className="inline-flex items-center gap-2.5 bg-white px-8 py-3.5 text-sm font-semibold text-[#0c2148] shadow-md transition hover:bg-emerald-500 hover:text-white"
           >
             <span>Get Started</span>
