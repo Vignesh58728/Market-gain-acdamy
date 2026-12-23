@@ -1,5 +1,5 @@
 const WEB3FORMS_ACCESS_KEY = '31e327bb-9d98-49e6-9d36-220a9854b0a0'
-const WHATSAPP_NUMBER = '919791062999'
+const WHATSAPP_NUMBER = '919342673669'
 
 export interface InquiryPayload {
   subject: string

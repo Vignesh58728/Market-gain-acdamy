@@ -1,4 +1,4 @@
-const WHATSAPP_NUMBER = '919791062999'
+const WHATSAPP_NUMBER = '919342673669'
 const WHATSAPP_MESSAGE = encodeURIComponent(
   'Hi Market Gain Academy, I would like to book a free demo class and know more about your trading courses.',
 )
