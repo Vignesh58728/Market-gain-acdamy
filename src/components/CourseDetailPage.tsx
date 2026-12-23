@@ -1,4 +1,9 @@
 import { useState, type FormEvent } from 'react'
+import {
+  buildWhatsAppInquiryUrl,
+  submitInquiry,
+  type InquiryPayload,
+} from '../utils/submitInquiry'
 import coursePriceAction from '../assets/course-price-action.jpg'
 import courseOptions from '../assets/course-options.jpg'
 import courseAdvanced from '../assets/course-advanced.jpg'
@@ -334,11 +339,34 @@ export function CourseDetailPage({ courseSlug }: CourseDetailPageProps) {
   )
   const [verified, setVerified] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [errorMsg, setErrorMsg] = useState('')
+  const [lastInquiry, setLastInquiry] = useState<InquiryPayload | null>(null)
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (!verified) return
-    setSubmitted(true)
+    if (!verified || submitting) return
+
+    const formData = new FormData(e.currentTarget)
+    const payload: InquiryPayload = {
+      subject: `Course Inquiry (${course.title}) - Market Gain Academy`,
+      name: String(formData.get('name') || ''),
+      email: String(formData.get('email') || ''),
+      phone: String(formData.get('phone') || ''),
+      location: String(formData.get('location') || ''),
+      message: String(formData.get('message') || `Interested in ${course.title}`),
+    }
+
+    setSubmitting(true)
+    setErrorMsg('')
+    const result = await submitInquiry(payload)
+    setSubmitting(false)
+    setLastInquiry(payload)
+    if (result.ok) {
+      setSubmitted(true)
+    } else {
+      setErrorMsg(result.error || 'Submission failed.')
+    }
   }
 
   return (
@@ -547,34 +575,49 @@ export function CourseDetailPage({ courseSlug }: CourseDetailPageProps) {
                   <p className="mt-1 text-xs text-gray-500">
                     Our team will contact you shortly.
                   </p>
+                  {lastInquiry && (
+                    <a
+                      href={buildWhatsAppInquiryUrl(lastInquiry)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-block rounded-md bg-[#25D366] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#1ebe5d]"
+                    >
+                      Also Send via WhatsApp →
+                    </a>
+                  )}
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="mt-4 space-y-3">
                   <input
                     type="text"
+                    name="name"
                     required
                     placeholder="Your Name*"
                     className="w-full rounded-md border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-gray-800 outline-none focus:border-[#0f347a]"
                   />
                   <input
                     type="email"
+                    name="email"
                     required
                     placeholder="Email ID*"
                     className="w-full rounded-md border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-gray-800 outline-none focus:border-[#0f347a]"
                   />
                   <input
                     type="tel"
+                    name="phone"
                     required
                     placeholder="Phone Number*"
                     className="w-full rounded-md border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-gray-800 outline-none focus:border-[#0f347a]"
                   />
                   <input
                     type="text"
+                    name="location"
                     required
                     placeholder="Enter your Location*"
                     className="w-full rounded-md border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-gray-800 outline-none focus:border-[#0f347a]"
                   />
                   <textarea
+                    name="message"
                     rows={3}
                     placeholder="Message"
                     className="w-full resize-none rounded-md border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-gray-800 outline-none focus:border-[#0f347a]"
@@ -593,11 +636,16 @@ export function CourseDetailPage({ courseSlug }: CourseDetailPageProps) {
                     </span>
                   </label>
 
+                  {errorMsg && (
+                    <p className="text-[11px] text-red-600">{errorMsg}</p>
+                  )}
+
                   <button
                     type="submit"
-                    className="rounded-md bg-[#16a34a] px-6 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#15803d]"
+                    disabled={submitting}
+                    className="rounded-md bg-[#16a34a] px-6 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#15803d] disabled:opacity-60"
                   >
-                    Submit Now
+                    {submitting ? 'Sending...' : 'Submit Now'}
                   </button>
                 </form>
               )}

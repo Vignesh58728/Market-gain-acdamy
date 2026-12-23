@@ -1,13 +1,40 @@
 import { useState, type FormEvent } from 'react'
+import {
+  buildWhatsAppInquiryUrl,
+  submitInquiry,
+  type InquiryPayload,
+} from '../utils/submitInquiry'
 
 export function ContactPage() {
   const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [errorMsg, setErrorMsg] = useState('')
+  const [lastInquiry, setLastInquiry] = useState<InquiryPayload | null>(null)
   const [verified, setVerified] = useState(false)
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (!verified) return
-    setSubmitted(true)
+    if (!verified || submitting) return
+
+    const formData = new FormData(e.currentTarget)
+    const payload: InquiryPayload = {
+      subject: 'New Contact Us Inquiry - Market Gain Academy',
+      name: String(formData.get('name') || ''),
+      email: String(formData.get('email') || ''),
+      phone: String(formData.get('phone') || ''),
+      location: String(formData.get('location') || ''),
+    }
+
+    setSubmitting(true)
+    setErrorMsg('')
+    const result = await submitInquiry(payload)
+    setSubmitting(false)
+    setLastInquiry(payload)
+    if (result.ok) {
+      setSubmitted(true)
+    } else {
+      setErrorMsg(result.error || 'Submission failed.')
+    }
   }
 
   return (
@@ -44,7 +71,7 @@ export function ContactPage() {
           <div className="overflow-hidden rounded-sm border border-gray-200 shadow-sm">
             <iframe
               title="Market Gain Academy Head Office Chennai"
-              src="https://maps.google.com/maps?q=No%20108,%20RM%20Towers,%20Chamiers%20Rd,%20Y%20Block,%20Teynampet,%20Chennai,%20Tamil%20Nadu%20600018&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              src="https://maps.google.com/maps?q=13.0292942,80.2461038&z=17&output=embed"
               className="h-80 w-full border-0 sm:h-96"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -122,6 +149,15 @@ export function ContactPage() {
                 <br />
                 Tamil Nadu 600018
               </p>
+              <a
+                href="https://maps.app.goo.gl/dSRnFVp2cM6tWGmF9"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#0f347a] transition hover:text-[#16a34a]"
+              >
+                <span>Open in Google Maps</span>
+                <span aria-hidden="true">→</span>
+              </a>
             </div>
           </div>
         </div>
@@ -145,23 +181,37 @@ export function ContactPage() {
                 Thank you for contacting Market Gain Academy!
               </p>
               <p className="mt-2 text-sm text-gray-600">
-                Our team will get back to you shortly.
+                Your inquiry has been sent to our team.
               </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSubmitted(false)
-                  setVerified(false)
-                }}
-                className="mt-6 rounded-md bg-[#0f347a] px-6 py-2.5 text-xs font-semibold text-white transition hover:bg-[#154296]"
-              >
-                Send Another Inquiry
-              </button>
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                {lastInquiry && (
+                  <a
+                    href={buildWhatsAppInquiryUrl(lastInquiry)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-md bg-[#25D366] px-6 py-2.5 text-xs font-semibold text-white transition hover:bg-[#1ebe5d]"
+                  >
+                    Also Send via WhatsApp →
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubmitted(false)
+                    setVerified(false)
+                    setErrorMsg('')
+                  }}
+                  className="rounded-md bg-[#0f347a] px-6 py-2.5 text-xs font-semibold text-white transition hover:bg-[#154296]"
+                >
+                  Send Another Inquiry
+                </button>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="mt-10 space-y-4">
               <input
                 type="text"
+                name="name"
                 required
                 placeholder="Your Name*"
                 className="w-full rounded-md border border-gray-300 bg-white px-4 py-3 text-sm text-gray-800 placeholder-gray-400 outline-none focus:border-[#0f347a]"
@@ -169,6 +219,7 @@ export function ContactPage() {
 
               <input
                 type="email"
+                name="email"
                 required
                 placeholder="Email ID*"
                 className="w-full rounded-md border border-gray-300 bg-white px-4 py-3 text-sm text-gray-800 placeholder-gray-400 outline-none focus:border-[#0f347a]"
@@ -176,6 +227,7 @@ export function ContactPage() {
 
               <input
                 type="tel"
+                name="phone"
                 required
                 placeholder="Phone Number*"
                 className="w-full rounded-md border border-gray-300 bg-white px-4 py-3 text-sm text-gray-800 placeholder-gray-400 outline-none focus:border-[#0f347a]"
@@ -184,6 +236,7 @@ export function ContactPage() {
               <div className="flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:items-start">
                 <input
                   type="text"
+                  name="location"
                   required
                   placeholder="Enter your Location*"
                   className="w-full rounded-md border border-gray-300 bg-white px-4 py-3 text-sm text-gray-800 placeholder-gray-400 outline-none focus:border-[#0f347a] sm:max-w-md"
@@ -204,11 +257,27 @@ export function ContactPage() {
 
                 <button
                   type="submit"
-                  className="shrink-0 rounded-md bg-[#16a34a] px-7 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[#15803d] sm:ml-auto"
+                  disabled={submitting}
+                  className="shrink-0 rounded-md bg-[#16a34a] px-7 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[#15803d] disabled:opacity-60 sm:ml-auto"
                 >
-                  Submit Now
+                  {submitting ? 'Sending...' : 'Submit Now'}
                 </button>
               </div>
+              {errorMsg && (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-700">
+                  <span>{errorMsg}</span>
+                  {lastInquiry && (
+                    <a
+                      href={buildWhatsAppInquiryUrl(lastInquiry)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-[#16a34a] underline"
+                    >
+                      Send via WhatsApp instead →
+                    </a>
+                  )}
+                </div>
+              )}
             </form>
           )}
         </div>
