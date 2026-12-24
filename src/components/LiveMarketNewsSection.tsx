@@ -273,10 +273,7 @@ export function LiveMarketNewsSection() {
 
               <div className="flex flex-1 flex-col justify-between p-5">
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-full bg-[#0f347a]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#0f347a]">
-                      {item.source}
-                    </span>
+                  <div className="flex items-center justify-end">
                     <span className="text-[11px] font-medium text-gray-400">
                       {item.publishedAt}
                     </span>
